@@ -32,10 +32,15 @@ function sendTestTelegraph() {
  * force = false: chỉ đăng bài dài; nếu Telegraph lỗi thì trả null để vẫn gửi được bài.
  */
 function telegraphMessages_(post, prefix, force) {
-  if (!force && (!TELEGRAPH_ENABLED || post.content.length <= TELEGRAPH_MIN_LEN)) return null;
+  if (!force && (!TELEGRAPH_ENABLED || post.content.length <= TELEGRAPH_MIN_LEN)) {
+    Logger.log('Gửi thẳng (không Telegraph): bài ' + post.content.length + ' ký tự, ngưỡng ' +
+      TELEGRAPH_MIN_LEN + (TELEGRAPH_ENABLED ? '' : ', Telegraph đang tắt') + '.');
+    return null;
+  }
   try {
     const parts = splitTitle_(post.content);
     const url = createTelegraphPage_(parts.title, parts.body, post.author);
+    Logger.log('Đã đăng Telegraph: ' + url);
     const text = headLine_(prefix) +
       '<b>' + esc_(parts.title) + '</b>\n\n' +
       esc_(teaser_(parts.body)) + '\n\n' +

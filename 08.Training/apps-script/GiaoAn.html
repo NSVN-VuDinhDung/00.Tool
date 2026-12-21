@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo án 26 tuần · Kickboxing</title>
+<style>
+:root{
+  --bg:#f4f5f7;--card:#fff;--ink:#1c2230;--mute:#5b6475;--line:#e2e5ea;
+  --acc:#e8590c;--acc-soft:#fff1e8;--blue:#1971c2;--blue-soft:#e7f1fb;
+  --ok:#2b8a3e;--ok-soft:#e9f7ec;--warn:#b35c00;--warn-soft:#fff6e0;--bad:#c92a2a;--bad-soft:#fdecec;
+  --fig:#2c3648;--figb:#a3adbb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h2{font-size:1.5rem;margin-top:.2em}
+h3{font-size:1.12rem}
+h4{font-size:1rem}
+p{margin:.3em 0 .8em}
+ul{margin:.3em 0 .8em;padding-left:1.2em}
+li{margin:.15em 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* header */
+header.hero{background:linear-gradient(135deg,#1c2230 0%,#2f3b52 60%,#7a2e0e 100%);color:#fff;padding:34px 0 26px}
+.hero h1{font-size:1.9rem;margin-bottom:.3em}
+.hero .sub{opacity:.85;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:.88rem}
+.chip b{color:#ffc078}
+.today{margin-top:16px;background:rgba(255,255,255,.1);border-left:4px solid #ffa94d;padding:10px 14px;border-radius:6px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+nav.top .wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav.top a{text-decoration:none;color:var(--ink);font-size:.88rem;padding:4px 9px;border-radius:6px}
+nav.top a:hover{background:var(--bg)}
+.phsel{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:.85rem;color:var(--mute)}
+.phsel button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;color:var(--ink)}
+.phsel button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+
+section{padding:28px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:600}
+.note{background:var(--blue-soft);border-left:4px solid var(--blue);padding:10px 14px;border-radius:6px;margin:10px 0}
+.warn{background:var(--warn-soft);border-left:4px solid #f08c00;padding:10px 14px;border-radius:6px;margin:10px 0}
+.bad{background:var(--bad-soft);border-left:4px solid var(--bad);padding:10px 14px;border-radius:6px;margin:10px 0}
+.okb{background:var(--ok-soft);border-left:4px solid var(--ok);padding:10px 14px;border-radius:6px;margin:10px 0}
+.muted{color:var(--mute)}
+.small{font-size:.86rem}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f8f9fb;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+
+/* phases */
+.phase{border-top:5px solid var(--figb)}
+.phase.on{border-top-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.phase .dates{color:var(--mute);font-size:.88rem;margin-bottom:6px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--bg);color:var(--mute);margin-right:4px}
+.tag.kb{background:var(--acc-soft);color:var(--acc)}
+.tag.st{background:var(--blue-soft);color:var(--blue)}
+.tag.cd{background:var(--ok-soft);color:var(--ok)}
+.tag.rc{background:#f3f0ff;color:#6741d9}
+
+/* sessions */
+.daynav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.daynav a{text-decoration:none;border:1px solid var(--line);background:#fff;padding:5px 12px;border-radius:8px;color:var(--ink);font-size:.9rem}
+.daynav a.today-d{border-color:var(--acc);color:var(--acc);font-weight:600}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden}
+.day.today-d{border:2px solid var(--acc)}
+.dayhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:14px 18px;background:#fafbfc;border-bottom:1px solid var(--line)}
+.dayhead h3{margin:0;font-size:1.2rem}
+.dayhead .meta{color:var(--mute);font-size:.9rem}
+.dayhead .extra{flex-basis:100%;font-size:.88rem;color:var(--warn)}
+.block{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line)}
+.block:last-child{border-bottom:0}
+.btime{background:#fcfcfd;border-right:1px solid var(--line);padding:12px;font-weight:700;color:var(--acc);font-size:.9rem}
+.bbody{padding:12px 16px}
+.bbody h4{margin-bottom:4px}
+.bnote{font-size:.88rem;color:var(--mute);margin:0 0 8px}
+.row{display:grid;grid-template-columns:64px 1fr 210px 120px;gap:12px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.thumb{width:64px;height:74px;background:#f6f7f9;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.thumb svg{width:60px;height:70px}
+.rname{font-weight:600}
+.rtip{font-size:.85rem;color:var(--mute)}
+.rdose{font-weight:700;color:var(--ink);background:var(--acc-soft);border-radius:8px;padding:6px 10px;font-size:.9rem}
+.rvid a,.vids a{display:inline-block;font-size:.8rem;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin:2px 2px 2px 0;color:var(--ink)}
+.rvid a:hover,.vids a:hover{background:#ffe8d6;border-color:#ffc078}
+
+/* figure */
+svg.fig line{stroke-width:6;stroke-linecap:round}
+svg.fig .fr{stroke:var(--fig)}
+svg.fig .bk{stroke:var(--figb)}
+svg.fig .ac{stroke:var(--acc)}
+svg.fig .hd{fill:var(--fig)}
+svg.fig .gr{stroke:#cfd5dd;stroke-width:2}
+svg.fig .gl{fill:#c92a2a}
+svg.fig .prop{fill:#ced4da;stroke:#868e96;stroke-width:1.5}
+svg.fig .propl{fill:none;stroke:#868e96;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg.fig .arr{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 3;marker-end:url(#ah)}
+svg.fig .mv{stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;fill:none}
+svg.fig .rope{fill:none;stroke:var(--acc);stroke-width:2}
+svg.fig .ghost{fill:none;stroke:#adb5bd;stroke-width:2;stroke-dasharray:3 3}
+
+/* library */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column}
+.lcard .lf{background:#f6f7f9;border-radius:10px;display:flex;justify-content:center;padding:6px;margin-bottom:8px}
+.lcard .lf svg{width:120px;height:140px}
+.lcard h4{margin-bottom:4px}
+.lcard p{font-size:.88rem;margin:0 0 6px}
+.lcard .err{font-size:.84rem;color:var(--bad)}
+.lcard .vids{margin-top:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.legend span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.9rem}
+.legend b{color:var(--acc)}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li b{color:var(--acc)}
+
+/* tracker */
+.trk td,.trk th{text-align:center;padding:5px}
+.trk td:nth-child(1),.trk td:nth-child(2){text-align:left;white-space:nowrap}
+.trk tr.cur td{background:#fff4e6}
+.trk input{width:18px;height:18px;cursor:pointer;accent-color:var(--acc)}
+.tg{font-size:.7rem;padding:0 6px;border-radius:999px;font-weight:600}
+.tg.dl{background:#f3f0ff;color:#6741d9}
+.tg.ts{background:var(--blue-soft);color:var(--blue)}
+.tg.ev{background:var(--acc-soft);color:var(--acc)}
+.wform{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}
+.wform label{display:flex;flex-direction:column;font-size:.82rem;color:var(--mute)}
+.wform input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;width:140px}
+.btn{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.pos{color:var(--bad);font-weight:600}.neg{color:var(--ok);font-weight:600}
+footer{padding:26px 0 40px;color:var(--mute);font-size:.85rem}
+
+@media (max-width:820px){
+  .row{grid-template-columns:56px 1fr;}
+  .rdose,.rvid{grid-column:2}
+  .block{grid-template-columns:1fr}
+  .btime{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}
+  .phsel{margin-left:0}
+}
+@media print{
+  nav.top,.daynav,.rvid,.vids,.wform,.btn{display:none!important}
+  body{background:#fff;font-size:12px}
+  .day,.card{break-inside:avoid}
+  header.hero{background:#1c2230!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- arrow marker dùng chung cho mọi hình minh họa -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/></marker></defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Giáo án 26 tuần: Giảm mỡ · Săn chắc · Kickboxing tự vệ</h1>
+    <div class="sub">Nam · 37 tuổi · 1m69 · 77 kg · Bắt đầu <b>Thứ Hai 21/12/2026</b> → kết thúc <b>Chủ nhật 20/06/2027</b></div>
+    <div class="chips">
+      <span class="chip">3 tuần: <b>−2 kg</b> (77 → 75 kg trước 10/01/2027)</span>
+      <span class="chip">6 tháng: <b>−6 kg</b> (→ 71 kg)</span>
+      <span class="chip">Vòng bụng <b>−6 đến −8 cm</b></span>
+      <span class="chip">Giảm mỡ, giữ & tăng cơ → <b>săn, không to</b></span>
+      <span class="chip">Linh hoạt · Bền bỉ · <b>Kickboxing đủ để tự vệ</b></span>
+    </div>
+    <div class="today" id="todayBox">…</div>
+  </div>
+</header>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#tongquan">Tổng quan</a>
+    <a href="#lotrinh">Lộ trình</a>
+    <a href="#lichtuan">Lịch tuần</a>
+    <a href="#giaoan">Giáo án chi tiết</a>
+    <a href="#kythuat">Kỹ thuật</a>
+    <a href="#dinhduong">Dinh dưỡng</a>
+    <a href="#sinhhoat">Sinh hoạt</a>
+    <a href="#theodoi">Theo dõi</a>
+    <div class="phsel">Giai đoạn:
+      <button data-ph="0">1</button><button data-ph="1">2</button><button data-ph="2">3</button><button data-ph="3">4</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ TỔNG QUAN ============ -->
+<section id="tongquan">
+  <h2>1. Đánh giá hiện trạng</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Chỉ số ước tính</h3>
+      <dl class="kv">
+        <dt>BMI</dt><dd>27,0 – thừa cân (WHO); theo chuẩn châu Á (≥ 25) là béo phì độ I</dd>
+        <dt>Chuyển hóa cơ bản (BMR)</dt><dd>≈ 1.650 kcal/ngày</dd>
+        <dt>Tiêu hao khi tập 6 buổi/tuần</dt><dd>≈ 2.400 – 2.500 kcal/ngày</dd>
+        <dt>Mục tiêu ăn (giai đoạn 1)</dt><dd>≈ 1.850 – 1.950 kcal (thâm hụt ~500 kcal)</dd>
+        <dt>Đạm / Béo / Tinh bột</dt><dd>~120 g / ~60 g / ~200 g mỗi ngày</dd>
+        <dt>Nhịp tim tối đa (ước)</dt><dd>≈ 183 bpm</dd>
+        <dt>Zone 2 (đốt mỡ)</dt><dd>110 – 128 bpm · vẫn nói được câu ngắn</dd>
+        <dt>Cường độ cao (HIIT)</dt><dd>≥ 155 bpm · chỉ nói được 1–2 từ</dd>
+      </dl>
+      <p class="small muted">Giảm 6 kg ≈ 7,8% cân nặng – đây là mức (≥ 7%) mà các nghiên cứu ghi nhận giảm mỡ gan rõ rệt. Mục tiêu 6 tháng của anh vừa sức, an toàn và đúng hướng điều trị gan nhiễm mỡ.</p>
+    </div>
+    <div class="card">
+      <h3>Điểm mạnh – tận dụng ngay</h3>
+      <ul>
+        <li>Nền thể lực tốt: đi dốc 20 trong 45′, leo 20 tầng, chống đẩy 30 cái, nhảy dây 200 cái, plank 1′ → <b>không phải bắt đầu từ số 0</b>.</li>
+        <li>Đã biết kickboxing cơ bản và <b>thích môn này</b> → dễ duy trì lâu dài.</li>
+        <li>Uống cà phê đen không đường, đã chọn rau luộc, ăn ổi/bưởi/quýt.</li>
+        <li>Không bệnh xương khớp → tập được nhảy dây, đá, bật nhảy.</li>
+      </ul>
+      <h3>Cần thay đổi</h3>
+      <ul>
+        <li>Bữa tối nhiều (ăn đến khi thấy no), canteen nhiều dầu mỡ.</li>
+        <li>Ăn vặt kẹo, bánh mì gối (đường + tinh bột tinh chế → nguyên liệu tạo mỡ gan).</li>
+        <li>Pate (gan) trong bánh mì: nhiều purin & cholesterol – bất lợi cho axit uric, mỡ máu.</li>
+        <li>Chưa có tập sức mạnh chân – lưng – mông (nhóm cơ lớn nhất, đốt nhiều năng lượng nhất).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bad">
+    <b>An toàn y khoa – đọc trước khi tập</b> (gan nhiễm mỡ độ 2, men gan cao, mỡ máu, axit uric cao)
+    <ul>
+      <li>Nên thông báo kế hoạch với bác sĩ đang theo dõi; hỏi rõ thuốc đang dùng (nhất là thuốc mỡ máu nhóm statin và thuốc hạ axit uric).</li>
+      <li><b>Không rượu bia</b> trong suốt 26 tuần – đây là yếu tố quan trọng nhất cho cả gan và axit uric.</li>
+      <li><b>Không giảm cân quá nhanh</b> (&gt; 1 kg/tuần sau tuần 3) hoặc nhịn đói dài: làm axit uric tăng vọt, dễ lên cơn gút và hại gan.</li>
+      <li>Uống đủ 2,5–3 lít nước/ngày; thêm 500–700 ml mỗi buổi tập. Mất nước khi tập cường độ cao là yếu tố kích hoạt gút.</li>
+      <li>Xét nghiệm lại men gan (AST, ALT, GGT), mỡ máu, axit uric, đường huyết: khoảng <b>22/03/2027</b> (3 tháng) và <b>21/06/2027</b> (6 tháng). <b>Không tập nặng 48 giờ trước khi lấy máu</b> – tập nặng làm AST/CK tăng tạm thời, cho kết quả sai.</li>
+      <li>Dừng tập ngay và đi khám nếu: đau/tức ngực, choáng, khó thở bất thường, tim đập loạn; khớp (thường ngón chân cái) sưng – nóng – đỏ – đau (dấu hiệu gút cấp).</li>
+      <li>Không tự dùng "thuốc bổ gan", thuốc/thực phẩm chức năng giảm cân – nhiều loại gây tổn thương gan.</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <b>Khung giờ tập (chỉ buổi sáng sớm):</b>
+    Thứ 2–6 tập <b>05:00–06:00</b> · Thứ 7 tập <b>05:30–06:45</b> (dài hơn 15′) · Chủ nhật phục hồi <b>06:00–07:00</b> (ngủ bù; từ tháng 3 có thể đạp xe đến 07:30).
+    Kéo theo: <b>ngủ 22:30 – dậy 04:50 – ăn sáng ngay sau tập – ngủ trưa 15–20′ – ăn tối xong trước 19:30</b>. Đêm chỉ được ~6 giờ 20′, nên giấc trưa và ngủ bù Chủ nhật là một phần của giáo án, không phải tùy chọn. Chiều tối không có buổi tập nào. <b>Buổi kickboxing (Thứ 2, 5, 7) tập tại phòng gym</b>: có bao đấm, găng, sàn rộng.
+    Xem thêm mục "Lưu ý riêng khi tập 5h sáng" ở phần 7.
+  </div>
+</section>
+
+<!-- ============ LỘ TRÌNH ============ -->
+<section id="lotrinh">
+  <h2>2. Lộ trình 4 giai đoạn</h2>
+  <div class="grid g4" id="phaseCards"></div>
+  <div class="card">
+    <h3>Các mốc quan trọng</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Ngày</th><th>Mốc</th><th>Việc cần làm</th></tr>
+      <tr><td>Thứ Hai 21/12/2026</td><td>Tuần 0 – xuất phát</td><td><b>Mốc xuất phát, trước khi tập:</b> sáng Thứ 3 22/12 (05:00) cân, đo 6 vòng (bụng, cổ, hông, ngực, đùi, bắp tay – cách đo ở mục 8), chụp ảnh trước/nghiêng/sau và làm bài kiểm tra thể lực (mục 8) <b>thay cho buổi tập Thứ 3</b>. Từ Thứ 4 tập theo giáo án.</td></tr>
+      <tr><td>Thứ Ba 29/12/2026</td><td>Sau 1 tuần</td><td>Kiểm tra nhanh 10′ ở cuối phần khởi động: chống đẩy tối đa, plank, nhảy dây – so với mốc. Cân trung bình 7 ngày so với 77 kg.</td></tr>
+      <tr><td>Chủ nhật 10/01/2027</td><td>Hết tuần 3 – mục tiêu −2 kg</td><td>Cân trung bình 7 ngày ≤ 75,0 kg. Kiểm tra lại thể lực.</td></tr>
+      <tr><td>01/02 – 07/02/2027</td><td>Tuần 7 – Tết Nguyên đán (06/02)</td><td>Giữ tối thiểu 3 buổi tập, xem mục "Ăn Tết" ở phần Dinh dưỡng.</td></tr>
+      <tr><td>08/02 – 14/02/2027</td><td>Tuần 8 – giảm tải + kiểm tra</td><td>Giảm 40% khối lượng, kiểm tra thể lực, cân đo.</td></tr>
+      <tr><td>01/03/2027</td><td>Tuần 11 – trời ấm</td><td>Chủ nhật có thể đạp xe sáng sớm 60–90′ (khi trời đã sáng). Thứ 4 vẫn đi bộ dốc trong nhà vì lúc 5h trời còn tối, đạp xe ngoài đường không an toàn.</td></tr>
+      <tr><td>~22/03/2027</td><td>3 tháng</td><td>Xét nghiệm máu lần 1 (nghỉ tập nặng 48 giờ trước).</td></tr>
+      <tr><td>05/04 – 11/04/2027</td><td>Tuần 16 – giảm tải + kiểm tra</td><td>Cân đo, kiểm tra thể lực, chụp ảnh.</td></tr>
+      <tr><td>17/05 – 23/05/2027</td><td>Tuần 22 – giảm tải</td><td>Nghỉ ngơi chủ động, ngủ nhiều hơn.</td></tr>
+      <tr><td>14/06 – 20/06/2027</td><td>Tuần 26 – tổng kết</td><td>Kiểm tra toàn bộ, xét nghiệm máu lần 2, lên kế hoạch 6 tháng tiếp theo.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ LỊCH TUẦN ============ -->
+<section id="lichtuan">
+  <h2>3. Lịch tập 1 tuần <span class="muted small" id="phLabel1"></span></h2>
+  <div class="tbl-wrap"><table id="weekTable"></table></div>
+  <p class="small muted">Nguyên tắc sắp xếp: không có 2 buổi cường độ cao liền nhau; sức mạnh 2 buổi/tuần để giữ và tăng cơ trong lúc ăn thâm hụt; 3 buổi kickboxing chính (Thứ 2, 5, 7) + 2 lần ôn ngắn (bao nhẹ cuối buổi Thứ 3, shadow chậm Thứ 4) để phát triển kỹ năng; Zone 2 và Chủ nhật phục hồi để đốt mỡ mà không quá tải.</p>
+  <div class="warn"><b>Tuần giảm tải (tuần 8, 16, 22):</b> giữ nguyên lịch nhưng chỉ tập 60% số hiệp, cường độ vừa phải. Cơ thể "lên trình" trong lúc nghỉ – đừng bỏ qua.</div>
+</section>
+
+<!-- ============ GIÁO ÁN CHI TIẾT ============ -->
+<section id="giaoan">
+  <h2>4. Giáo án chi tiết từng buổi <span class="muted small" id="phLabel2"></span></h2>
+  <p class="muted">Chọn giai đoạn ở thanh trên cùng – số hiệp, số lần, đòn tập sẽ tự đổi theo. Hình người: <span style="color:var(--acc);font-weight:600">phần màu cam</span> là tay/chân đang ra đòn hoặc đang làm việc; nét xám là tay/chân phía sau. Mỗi bài có nút <b>▶ Video</b> mở danh sách video hướng dẫn trên YouTube (tiếng Việt / tiếng Anh).</p>
+  <div class="note small"><b>Thang gắng sức RPE 1–10:</b> 5–6 = thở nhanh nhưng thoải mái · 7–8 = khó, còn làm thêm được 2–3 lần · 9–10 = kiệt sức. Bài sức mạnh dừng ở RPE 7 trong giai đoạn 1 (làm quen), từ giai đoạn 2 dừng ở RPE 8; Zone 2 ở RPE 5–6; HIIT ở RPE 8–9.</div>
+  <div class="note small"><b>Nghỉ giữa hiệp</b> (mỗi bài đã ghi riêng; nếu quên thì theo đây): sức mạnh – làm liền A1 → A2 rồi nghỉ 90″ (GĐ 3–4 tạ nặng: tới 2′) · core 30–45″ · hiệp kickboxing 45″–1′ · linh hoạt và animal flow 15–30″ · khởi động làm liền, không nghỉ. Nghỉ tới khi thở lại bình thường, không quá 2′.</div>
+  <div class="note small"><b>Cách chọn mức tạ:</b> số kg ghi trong bài là <b>mức khởi đầu</b>; buổi đầu mỗi giai đoạn bắt đầu ở mức thấp nhất. <b>"kg/tay"</b> = mỗi tay cầm 1 tạ đơn nặng chừng đó. Đúng mức = hiệp cuối vẫn làm thêm được 2 lần mà kỹ thuật vẫn đúng (RPE 8); <b>riêng giai đoạn 1 dừng sớm hơn, còn dư 3 lần (RPE 7)</b> để khớp, gân quen dần và không bị nản. <b>Tăng 1 nấc (+2 kg)</b> khi 2 buổi liền mọi hiệp đủ số lần mà còn dư từ 3 lần trở lên. <b>Giảm 1 nấc</b> khi có 2 hiệp không đủ số lần hoặc sai tư thế. Ghi số kg đã dùng vào ô ghi chú của bài trong app để buổi sau biết mà tăng. Thở ra khi đẩy / kéo, không nín thở (tránh tăng huyết áp đột ngột).</div>
+  <div class="daynav" id="dayNav"></div>
+  <div id="sessions"></div>
+</section>
+
+<!-- ============ KỸ THUẬT ============ -->
+<section id="kythuat">
+  <h2>5. Thư viện kỹ thuật Kickboxing</h2>
+  <p>Mặc định thế thuận (orthodox): <b>chân trái, tay trái ở trước</b>. Nếu anh thuận tay trái, đảo ngược tất cả.</p>
+  <div class="legend">
+    <span><b>1</b> Jab (thẳng trước)</span><span><b>2</b> Cross (thẳng sau)</span><span><b>3</b> Hook trước</span><span><b>4</b> Hook sau</span>
+    <span><b>5</b> Uppercut trước</span><span><b>6</b> Uppercut sau</span><span><b>Teep</b> đá đẩy</span><span><b>LK</b> đá thấp</span><span><b>BK</b> đá thân</span>
+  </div>
+  <div class="lib" id="libKB"></div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Nguyên tắc tự vệ thực tế</h3>
+      <ul>
+        <li><b>Nhận biết & tránh</b>: phần lớn tự vệ là không có mặt ở chỗ nguy hiểm, không đôi co.</li>
+        <li><b>Giữ khoảng cách</b>: tư thế "hàng rào" (fence), giọng bình tĩnh, 2 tay mở trước ngực.</li>
+        <li><b>Nếu bị tấn công</b>: đòn đơn giản, nhanh (1-2, teep, gối) để <b>tạo khoảng trống rồi thoát</b>, không "ăn thua".</li>
+        <li>Đối phương có hung khí hoặc đông người → <b>chạy</b> là kỹ thuật tốt nhất.</li>
+        <li>Đánh trúng mục tiêu thật khác hẳn đánh không khí – vì vậy giáo án dùng bao đấm, bao lắc và bài phản xạ theo tín hiệu để luyện cảm giác khoảng cách và phản ứng.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Tự học, tự tập thế nào cho tiến bộ</h3>
+      <ul>
+        <li><b>Xem trước – tập sau</b>: tối hôm trước xem video mẫu của kỹ thuật trong buổi (nút ▶ Video), xem chậm 0,5×, chú ý chân và hông chứ không chỉ tay.</li>
+        <li><b>Chậm trước, nhanh sau</b>: kỹ thuật mới đánh 50% tốc độ cho đến khi làm đúng 10 lần liên tiếp mới tăng tốc, tăng lực.</li>
+        <li><b>Gương + quay video</b>: mỗi buổi Thứ 2 đặt điện thoại chéo 45°, quay 1 hiệp shadow và 1 hiệp bao. Đối chiếu với video mẫu theo checklist: tay về cằm sau mỗi đòn · cằm cúi · xoay gót và hông · chân không bắt chéo · đá xong vẫn thăng bằng.</li>
+        <li><b>Mỗi tuần sửa 1 lỗi</b>: ghi vào ghi chú điện thoại "lỗi tuần này", tập trung sửa đúng lỗi đó, tuần sau mới sang lỗi khác.</li>
+        <li><b>So sánh mỗi 4 tuần</b>: quay lại đúng combo cũ, đặt cạnh video tuần đầu – tự thấy tiến bộ ở đâu, còn thiếu ở đâu.</li>
+        <li><b>Giới hạn của tự tập</b>: không có đối thủ thật nên phản xạ khi bị tấn công và cảm giác cự ly sẽ hạn chế hơn. Bù bằng bao lắc (né – phản đòn), bài phản xạ theo tín hiệu (Thứ 7) và luôn đánh xong là di chuyển, giữ guard. Không cần và không nên đấu tập khi chưa có người hướng dẫn.</li>
+        <li><b>Tuần xét nghiệm máu</b>: tự giảm cường độ, nghỉ hẳn 48 giờ trước khi lấy máu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:16px">Thư viện bài thể lực & sức mạnh</h2>
+  <div class="lib" id="libFit"></div>
+</section>
+
+<!-- ============ DINH DƯỠNG ============ -->
+<section id="dinhduong">
+  <h2>6. Dinh dưỡng – phù hợp gan nhiễm mỡ & axit uric cao</h2>
+  <div class="okb">Ăn uống quyết định ~70% kết quả giảm cân; tập luyện quyết định cơ thể "săn" hay "chảy". Không cần ăn kiêng khắc nghiệt – chỉ cần <b>sửa đúng các điểm dưới đây</b> từ thói quen hiện tại.</div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Đĩa ăn chuẩn cho bữa chính</h3>
+      <ul>
+        <li><b>½ đĩa rau</b> (2 nắm tay) – ăn TRƯỚC.</li>
+        <li><b>¼ đĩa đạm nạc</b> (1 lòng bàn tay ≈ 100–130 g thịt/cá, hoặc 2 trứng, hoặc 1 bìa đậu).</li>
+        <li><b>¼ đĩa tinh bột</b> (1 nắm tay ≈ 2/3 bát cơm).</li>
+        <li><b>Chất béo</b>: ≤ 1 thìa canh dầu cho cả món.</li>
+      </ul>
+      <p class="small muted">Đo bằng bàn tay của chính mình – áp dụng được ngay ở canteen công ty.</p>
+    </div>
+    <div class="card">
+      <h3>Nước & cà phê</h3>
+      <ul>
+        <li>2,5–3 lít nước/ngày. Mẹo: để bình 1 lít ở bàn làm việc, uống hết 2 bình trước 17:00. Nước tiểu vàng nhạt là đủ.</li>
+        <li>Mỗi buổi tập: thêm 500–700 ml, uống từng ngụm giữa các hiệp.</li>
+        <li><b>2 cốc Americano không đường: giữ nguyên</b> – cà phê đen có liên quan tới giảm xơ hóa gan và axit uric thấp hơn. Cốc 1 có thể uống ngay khi thức dậy (trước tập 15–20′) cho tỉnh táo; cốc 2 <b>sau giấc trưa, trước 14:00</b> (ngủ lúc 22:30 – caffeine cần ~8 giờ để giảm hẳn).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Điều chỉnh theo đúng thói quen hiện tại của anh</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:18%">Hiện tại</th><th>Điều chỉnh</th><th style="width:28%">Lý do</th></tr>
+      <tr><td>Sáng: miến thịt lợn</td><td>1 nắm miến (~50 g khô), 80–100 g thịt nạc, thêm cải/giá, +1 trứng. Nước dùng nấu nhanh, không dùng xương hầm.</td><td>Đủ đạm, ít purin hơn nước hầm xương.</td></tr>
+      <tr><td>Sáng: bún thịt xay sốt cà chua</td><td>Thịt nạc xay (hoặc ½ thịt + ½ đậu phụ), ít dầu, bún 1 nắm, ăn kèm rau sống.</td><td>Giảm mỡ bão hòa.</td></tr>
+      <tr><td>Sáng: trứng luộc</td><td>✔ <b>Giữ</b> – 2 quả + 1 lát bánh mì nguyên cám hoặc 1 củ khoai lang nhỏ + dưa chuột/cà chua.</td><td>Đạm chất lượng cao, gần như không có purin.</td></tr>
+      <tr><td>Sáng: bánh mì pate trứng</td><td>Pate tối đa 1 lần/2 tuần (đã xếp vào Thứ 3 tuần B), 1 thìa mỏng. Ngày khác thay pate bằng trứng ốp ít dầu / ức gà xé + dưa chuột; dùng bánh mì nguyên cám.</td><td>Pate gan nhiều purin, cholesterol, mỡ bão hòa.</td></tr>
+      <tr><td>Trưa: canteen nhiều dầu</td><td>Ăn rau luộc TRƯỚC; ưu tiên món luộc/hấp/kho; món chiên thì bỏ da, bỏ lớp bột; không chan nước mỡ/nước thịt; cơm 2/3–1 bát; canh xương chỉ ăn phần cái.</td><td>Cắt 200–300 kcal mỗi bữa mà vẫn no.</td></tr>
+      <tr><td>Tối: ăn nhiều, ăn xong mới thấy no</td><td>Dùng bát nhỏ hơn. Bắt đầu bằng 1 bát canh rau + rau. Ăn chậm ≥ 20 phút, đặt đũa xuống giữa các miếng. Cơm 1 bát nhỏ, đạm 1 lòng bàn tay, dừng ở mức no 80%. Ăn xong trước 19:30 (cách giờ ngủ 22:30 ít nhất 3 tiếng).</td><td>Tín hiệu no chỉ đến não sau khoảng 20 phút.</td></tr>
+      <tr><td>Ăn vặt: kẹo, bánh mì gối</td><td>Thay bằng: ổi, sữa chua không đường, trứng luộc, 10–15 hạt hạnh nhân/óc chó, dưa chuột, cà chua bi.</td><td>Đường + tinh bột tinh chế là nguồn chính tạo mỡ gan.</td></tr>
+      <tr><td>Hoa quả: bưởi, quýt, ổi</td><td>✔ <b>Tốt</b> (vitamin C hỗ trợ hạ axit uric). 2–3 phần/ngày (1 phần = 1 quả ổi, 2 quả quýt hoặc 3–4 múi bưởi). Ăn cả quả, không uống nước ép.</td><td>⚠ Nếu đang dùng thuốc mỡ máu nhóm statin, hỏi bác sĩ trước khi ăn bưởi thường xuyên.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card" style="border-top:5px solid var(--ok)">
+      <h3>Nên ăn</h3>
+      <ul class="small">
+        <li>Rau xanh các loại, bí, mướp, dưa chuột, cà chua</li>
+        <li>Trứng (1–2 quả/ngày)</li>
+        <li>Sữa tươi / sữa chua ít béo không đường (giúp đào thải axit uric)</li>
+        <li>Ức gà, thịt lợn nạc</li>
+        <li>Cá nước ngọt: rô phi, trắm, basa – 2–3 bữa/tuần</li>
+        <li>Gạo trắng trộn gạo lứt, khoai lang, yến mạch, ngô</li>
+        <li>Dầu đậu nành / ô liu (ít), một nắm nhỏ hạt</li>
+        <li>Ổi, bưởi, quýt, cam, táo</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:5px solid #f08c00">
+      <h3>Ăn vừa phải</h3>
+      <ul class="small">
+        <li>Thịt đỏ (bò, lợn) ≤ 2–3 bữa/tuần</li>
+        <li>Đậu phụ, đậu đỗ, nấm</li>
+        <li>Cá hồi, cá thu: ≤ 1 bữa/tuần</li>
+        <li>Bún, phở, miến, bánh mì: 1 nắm mỗi bữa</li>
+        <li>Quả ngọt (xoài, nhãn, vải, nho): vài miếng</li>
+        <li>Muối, nước mắm: nêm nhạt</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:5px solid var(--bad)">
+      <h3>Tránh / hạn chế tối đa</h3>
+      <ul class="small">
+        <li><b>Rượu bia</b> (kể cả "chỉ 1–2 lon")</li>
+        <li>Nội tạng: gan, lòng, cật, tim, óc; pate gan</li>
+        <li>Hải sản có vỏ (tôm, cua, sò, ốc, mực), cá cơm, cá mòi</li>
+        <li>Nước dùng xương, lẩu hầm lâu, nước luộc thịt</li>
+        <li>Nước ngọt, trà sữa, nước ép đóng chai, mật ong nhiều</li>
+        <li>Bánh kẹo, bánh mì gối trắng ăn vặt</li>
+        <li>Đồ chiên rán, mỡ, da gà, da lợn</li>
+        <li>Xúc xích, lạp xưởng, thịt nguội, mì tôm</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Thực đơn mẫu 1 ngày tập (~1.900 kcal, ~120 g đạm)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:90px">Giờ</th><th>Bữa</th><th style="width:90px">≈ kcal</th></tr>
+      <tr><td>04:50</td><td>Thức dậy: 300–400 ml nước ấm + <b>ăn mồi</b> ½ quả chuối nhỏ trong lúc thay đồ (tiêu hóa nhanh, 10′ là tập được). Thứ 4 và Chủ nhật có thể tập bụng đói, chỉ uống nước. Americano #1 nếu muốn tỉnh táo</td><td>60</td></tr>
+      <tr><td>05:00–06:00</td><td><b>Tập</b> – uống 500–700 ml nước trong buổi</td><td>—</td></tr>
+      <tr><td>06:20</td><td><b>Sáng (bữa sau tập – quan trọng nhất):</b> 2 trứng luộc + 1 lát bánh mì nguyên cám (hoặc 1 củ khoai lang nhỏ) + dưa chuột, cà chua + 1 hộp sữa chua không đường · <i>hoặc</i> miến thịt nạc + rau + 1 trứng</td><td>500</td></tr>
+      <tr><td>08:30</td><td>Americano (#1 nếu chưa uống lúc dậy)</td><td>5</td></tr>
+      <tr><td>10:00</td><td>1 quả ổi hoặc 2 quả quýt</td><td>70</td></tr>
+      <tr><td>12:00</td><td><b>Trưa (canteen):</b> rau luộc 2 nắm (ăn trước) + đạm 1 lòng bàn tay (gà/cá/đậu/thịt nạc) + 2/3 bát cơm + canh rau</td><td>600</td></tr>
+      <tr><td>12:30</td><td>Đi bộ nhẹ 5–10′ → <b>ngủ trưa 15–20′</b> (không quá 30′) → Americano #2 (cốc cuối, trước 14:00)</td><td>5</td></tr>
+      <tr><td>15:30</td><td><b>Phụ chiều</b> (để tối không ăn quá nhiều): sữa chua không đường <i>hoặc</i> 1 trứng luộc + dưa chuột <i>hoặc</i> 1 quả ổi</td><td>120</td></tr>
+      <tr><td>18:45</td><td><b>Tối (xong trước 19:30):</b> bát canh rau + đĩa rau lớn + 120–150 g cá/ức gà/thịt nạc/đậu phụ + 1 bát nhỏ cơm (trộn gạo lứt)</td><td>550</td></tr>
+      <tr><td>21:00 (nếu đói)</td><td>1 cốc sữa tươi không đường ít béo hoặc 3–4 múi bưởi</td><td>100</td></tr>
+    </table></div>
+    <p class="small muted">Ăn tối trước 19:30 rồi tập sáng sớm = khoảng 9–10 giờ không ăn qua đêm, rất có lợi cho gan nhiễm mỡ – không cần nhịn ăn thêm. Ngày Chủ nhật (không tập nặng): bớt bữa phụ chiều hoặc bớt 1/3 bát cơm tối. Từ giai đoạn 3–4: có thể thêm 100–200 kcal (một bữa phụ đạm) để hỗ trợ tăng cơ – cân vẫn giảm chậm, vòng bụng vẫn nhỏ đi.</p>
+  </div>
+
+  <div class="card" id="ansang">
+    <h3>Thực đơn bữa sáng Thứ 2 – Thứ 6 (06:20, ngay sau tập)</h3>
+    <p>Xoay vòng 2 tuần: <b>tuần A</b> là tuần lẻ (1, 3, 5…), <b>tuần B</b> là tuần chẵn (2, 4, 6…). Mỗi bữa khoảng 450–550 kcal, có ít nhất 25 g đạm để giữ và phục hồi cơ.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:120px">Ngày (buổi tập)</th><th>Tuần A</th><th>Tuần B</th></tr>
+      <tr><td><b>Thứ 2</b><br><span class="small muted">Kickboxing + bao (nặng)</span></td><td><b>Bún trộn</b>: 1 bát bún tươi (150–200 g) + 80–100 g thịt bò/gà nạc + 1 trứng luộc + rau thơm, giá, dưa chuột</td><td><b>Bánh đa trộn</b>: 60 g bánh đa khô + gà xé/thịt nạc 80–100 g + 1 trứng + rau sống, dưa chuột</td></tr>
+      <tr><td><b>Thứ 3</b><br><span class="small muted">Sức mạnh A</span></td><td><b>2 lát bánh mì nguyên cám</b> + 2 trứng ốp ít dầu (hoặc luộc) + dưa chuột, cà chua · 1 quả ổi</td><td><b>Bánh mì nguyên cám pate</b>: 2 lát + 1 thìa pate mỏng (~15 g) + 1 trứng ốp + dưa chuột – <i>lần pate duy nhất trong 2 tuần</i></td></tr>
+      <tr><td><b>Thứ 4</b><br><span class="small muted">Đi bộ dốc (nhẹ)</span></td><td><b>1 củ khoai lang vừa (~200 g) hoặc 1 bắp ngô</b> + 2 trứng luộc + 1 hộp sữa chua không đường</td><td><b>1 bánh bao nhân thịt</b> (không lạp xưởng) + 1 trứng luộc + 1 quả ổi hoặc 2 quả quýt</td></tr>
+      <tr><td><b>Thứ 5</b><br><span class="small muted">Kickboxing thể lực</span></td><td><b>Miến trộn gà</b>: 50–60 g miến khô + 80–100 g gà xé + 1 trứng + cải/giá trụng, rau thơm</td><td><b>Bún trộn</b> như Thứ 2 tuần A (đổi thịt: bò ↔ gà)</td></tr>
+      <tr><td><b>Thứ 6</b><br><span class="small muted">Sức mạnh B</span></td><td><b>Cơm gạo lứt muối vừng</b>: 1 bát vừa (~150 g cơm) + 1 thìa muối vừng + 2 trứng + rau luộc/dưa chuột</td><td><b>Cơm gạo lứt ruốc</b>: 1 bát vừa + 1–2 thìa ruốc (~15 g) + 1–2 trứng + rau luộc/dưa chuột</td></tr>
+    </table></div>
+    <ul class="small">
+      <li><b>Món trộn (bún, miến, bánh đa):</b> nước trộn ít đường, tối đa 1 thìa dầu; hạn chế mỡ hành, lạc rang, hành phi. Rau ít nhất bằng lượng bún.</li>
+      <li><b>Trứng:</b> 2 quả/ngày được. Nếu bác sĩ dặn hạn chế cholesterol thì giữ 1 lòng đỏ, thêm lòng trắng.</li>
+      <li><b>Bánh bao:</b> 1 cái, chỉ vào ngày tập nhẹ (bột trắng, ít xơ); không ăn nhân lạp xưởng hoặc 2 cái.</li>
+      <li><b>Ruốc, muối vừng:</b> nhiều muối (ruốc có cả đường) – 1–2 thìa là đủ.</li>
+      <li><b>Pate:</b> gan nhiều purin, cholesterol – tối đa 1 lần/2 tuần, 1 thìa mỏng. Tự làm thì dùng nhiều thịt nạc, ít gan.</li>
+      <li>Ngô, khoai thay được cho nhau và thay được cho bánh mì ở Thứ 3 tuần A.</li>
+    </ul>
+    <h3>Thứ 7 và Chủ nhật: ăn sáng tự do cùng gia đình</h3>
+    <p>Được. Hai ngày này không theo thực đơn, chỉ giữ 4 điều:</p>
+    <ul>
+      <li><b>1 phần bình thường</b>, không gọi thêm phần thứ hai. Phở, bún, bánh cuốn, bún chả (nhiều rau, ít bánh) đều được; xôi thì nửa phần.</li>
+      <li><b>Tránh</b>: lòng, tiết, nội tạng (purin cao), quẩy và đồ chiên, nước béo, trà sữa, nước ngọt.</li>
+      <li>Nếu cả nhà ăn muộn (sau 08:00), <b>ăn 1 trứng luộc hoặc 1 hộp sữa chua ngay sau tập</b> để đỡ đói và giữ cơ.</li>
+      <li>Ghi vào app như các ngày khác: đúng 4 điều trên là "Đúng đĩa chuẩn", lỡ ăn nhiều là "Hơi nhiều".</li>
+    </ul>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Ăn Tết (tuần 7: 01–07/02/2027)</h3>
+      <ul class="small">
+        <li>Bánh chưng: ≤ ¼ cái/ngày, thay cho cơm (không ăn thêm cơm).</li>
+        <li>Từ chối rượu bia lịch sự: "em đang điều trị gan, bác sĩ cấm".</li>
+        <li>Giò, nem rán, thịt đông: chọn 1 món, ăn kèm nhiều dưa hành, rau.</li>
+        <li>Bánh kẹo mứt: để xa tầm tay; ăn hạt dưa/hạt bí vài nhúm thay kẹo.</li>
+        <li>Tập tối thiểu 3 buổi: 1 kickboxing, 1 sức mạnh, 1 đi bộ dốc. Đi bộ chúc Tết thay đi xe khi gần.</li>
+        <li>Mục tiêu tuần Tết: <b>giữ cân</b>, không cần giảm.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Bổ sung (không bắt buộc)</h3>
+      <ul class="small">
+        <li>Nếu khó ăn đủ đạm: 1 muỗng whey (đạm sữa – ít purin) sau buổi tập. Hỏi bác sĩ trước.</li>
+        <li>Không dùng các loại "thuốc bổ gan", trà giảm cân, thuốc đốt mỡ không rõ nguồn gốc.</li>
+        <li>Muốn bổ sung vitamin D, omega-3… nên xét nghiệm và hỏi bác sĩ.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SINH HOẠT ============ -->
+<section id="sinhhoat">
+  <h2>7. Lịch sinh hoạt hằng ngày (Thứ 2 – Thứ 6)</h2>
+  <div class="grid g2">
+    <div class="card">
+      <ul class="tl">
+        <li><b>04:50</b><span>Thức dậy (báo thức đặt xa giường), uống 300–400 ml nước ấm, ăn ½ quả chuối trong lúc thay đồ đã chuẩn bị từ tối (Thứ 4 có thể bỏ qua chuối). Americano #1 nếu muốn.</span></li>
+        <li><b>05:00–06:00</b><span>Buổi tập theo giáo án. 2–3′ đầu luôn đi chậm / xoay khớp vì vừa ngủ dậy. (Thứ 7: dậy 05:10, tập 05:30–06:45 · Chủ nhật: dậy 05:40, tập 06:00–07:00.)</span></li>
+        <li><b>06:05–06:20</b><span>Tắm nước ấm, uống thêm nước.</span></li>
+        <li><b>06:20</b><span>Ăn sáng ngay sau tập – đạm + tinh bột + rau (bữa quan trọng nhất để giữ và phục hồi cơ).</span></li>
+        <li><b>Trong giờ làm</b><span>Không bắt buộc đi lại hằng giờ. Chỉ cần tranh thủ lúc đứng dậy sẵn (đi vệ sinh, lấy nước, đi họp) thì đứng thẳng duỗi lưng 30″, xoay vai vài vòng. Để sẵn bình nước 1 L trên bàn, uống hết 2 bình trong giờ làm.</span></li>
+        <li><b>Bước chân</b><span>Mục tiêu <b>7.000–8.000 bước/ngày, tính cả buổi tập sáng</b> (đi bộ dốc 45′ đã ≈ 4.500–5.000 bước, buổi kickboxing ≈ 2.000–3.000). Phần còn lại gom vào 2 lần đi bộ có sẵn trong lịch: sau ăn trưa 10′ (≈ 1.000) và sau ăn tối 15′ (≈ 1.500). Không cần cố đi thêm trong giờ làm.</span></li>
+        <li><b>11:30</b><span><b>Chỉ Thứ 4:</b> 1 hiệp chống đẩy (giai đoạn 1: 15 cái). Các ngày khác không làm: Thứ 3, 6 đã có trong buổi tập; Thứ 2, 5, 7 đã đấm bao, vai – khuỷu – cổ tay cần nghỉ.</span></li>
+        <li><b>12:00</b><span>Ăn trưa theo "đĩa ăn chuẩn"; sau ăn đi bộ 10′ (quanh tòa nhà hoặc lên xuống cầu thang). Đây là lần đi bộ chính trong giờ làm, giúp đường huyết sau ăn không tăng vọt.</span></li>
+        <li><b>12:30–12:50</b><span><b>Ngủ trưa 15–20′</b> (bù giấc đêm – rất quan trọng với lịch này). Không quá 30′ để khỏi bị lừ đừ. Sau đó Americano #2.</span></li>
+        <li><b>15:00–15:30</b><span>Bữa phụ chiều. Thứ 4 thêm 1 hiệp chống đẩy.</span></li>
+        <li><b>18:45</b><span>Ăn tối – ăn chậm, dừng ở mức no 80%, <b>xong trước 19:30</b>.</span></li>
+        <li><b>19:30</b><span>Đi bộ thong thả 15′ cùng gia đình (nên làm hằng ngày, nhẹ nhàng, không phải buổi tập) – bù bước chân thay cho việc đi lại trong giờ làm, ngủ cũng dễ hơn.</span></li>
+        <li><b>21:30</b><span>Chuẩn bị sẵn: quần áo tập, bình nước, dây nhảy, găng, chuối, đồ ăn sáng. Rồi làm <b>chuỗi linh hoạt buổi tối 10′</b> (thẻ bên dưới) ngay trên thảm hoặc giường.</span></li>
+        <li><b>22:00</b><span>Tắt TV, điện thoại; đèn vàng, phòng tối và mát – để chìm vào giấc nhanh và ngủ sâu.</span></li>
+        <li><b>22:30</b><span><b>Đi ngủ</b> – đêm ~6 giờ 20′ + trưa 15–20′ ≈ 6,5–7 giờ/ngày. Giữ đúng giờ này cả tuần (kể cả cuối tuần, lệch tối đa 1 giờ).</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Chống đẩy hằng ngày – làm thế nào cho đúng?</h3>
+      <p>Anh đang chống đẩy 2–3 lần × 30 cái/ngày – rất tốt, nhưng nên <b>chuyển từ "số lượng" sang "chất lượng"</b>:</p>
+      <ul>
+        <li>Ngày tập sức mạnh (Thứ 3, Thứ 6): chống đẩy nằm trong buổi tập, không làm thêm.</li>
+        <li><b>Chỉ Thứ 4</b> (tại công ty, 11:30 & 15:00) và <b>Chủ nhật</b> (ở nhà): 2 hiệp, <b>tay không, không cần dụng cụ</b>. Thứ 2, 5, 7 không làm thêm vì đã đấm bao – tổng chống đẩy giai đoạn 1 khoảng 120 cái/tuần là đủ. Xuống chậm 2–3 giây, ngực gần chạm sàn, thân thẳng. Không cần thay đồ: làm chậm thì không đổ mồ hôi.</li>
+        <li>Lên giai đoạn thì <b>đổi biến thể tay không</b> chứ không tăng số lượng:
+          <ul>
+            <li><b>Giai đoạn 1:</b> chống đẩy chuẩn, 2 × 15.</li>
+            <li><b>Giai đoạn 2:</b> chống đẩy hẹp tay (hai tay rộng bằng vai, khuỷu ép sát sườn như lúc ra đòn thẳng), 2 × 12–15.</li>
+            <li><b>Giai đoạn 3:</b> chống đẩy dừng đáy: xuống 3″, giữ 2″ khi ngực cách sàn một nắm tay, đẩy lên nhanh. 2 × 10–12.</li>
+            <li><b>Giai đoạn 4:</b> chống đẩy archer (dồn trọng tâm sang một tay, tay kia duỗi thẳng sang bên), 2 × 6–8/bên. Chưa làm được thì chống đẩy kim cương (hai ngón cái và trỏ chạm nhau thành hình thoi), 2 × 12.</li>
+          </ul>
+        </li>
+        <li>Làm được đủ số mà vẫn còn dư sức 3–4 cái thì lên biến thể kế tiếp sớm, không phải chờ hết giai đoạn.</li>
+      </ul>
+      <h3>Phục hồi</h3>
+      <ul>
+        <li>Đo nhịp tim lúc vừa thức dậy. Nếu cao hơn bình thường ≥ 7 nhịp, ngủ kém, đau nhức kéo dài → tập nhẹ hoặc nghỉ hôm đó.</li>
+        <li>Đau cơ 1–2 ngày sau tập là bình thường; đau khớp, đau nhói là không bình thường – dừng bài đó.</li>
+        <li>Thứ 7 tập buổi sáng → chiều/tối nghỉ hoàn toàn, sinh hoạt gia đình.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" id="tap5h">
+    <h3>Lưu ý riêng khi tập 5h sáng</h3>
+    <div class="grid g2">
+      <ul>
+        <li><b>Khởi động kỹ hơn</b>: sáng sớm cơ – khớp còn cứng, huyết áp buổi sáng tăng. 2′ đầu luôn đi bộ chậm / xoay khớp, chưa bật nhảy hay đá cao. Nhảy dây và đá chỉ sau khi người đã ấm, ra mồ hôi nhẹ.</li>
+        <li><b>Cột sống</b>: đĩa đệm "căng nước" nhất ngay sau khi ngủ dậy → trong 20–30′ đầu tránh gập lưng nặng. Giáo án đã xếp RDL và bài gập hông vào cuối khối sức mạnh, đừng đảo lên đầu.</li>
+        <li><b>Nước</b>: cơ thể thiếu nước sau 7 giờ ngủ – uống 300–400 ml ngay khi dậy. Rất quan trọng với axit uric.</li>
+        <li><b>Bụng đói hay ăn mồi?</b> Thứ 4 (Zone 2) và Chủ nhật: tập bụng đói được, chỉ uống nước / cà phê đen. Buổi kickboxing, sức mạnh, HIIT: ăn mồi ½–1 quả chuối 15′ trước để đủ sức, tránh choáng.</li>
+        <li><b>Không làm bài kiểm tra tối đa</b> (chống đẩy tối đa, 20 vòng cầu thang tính giờ) ngay khi vừa dậy – làm vào Thứ 7 sau khởi động 15′.</li>
+      </ul>
+      <ul>
+        <li><b>Tiếng ồn lúc 5h</b>: buổi kickboxing đã tập ở phòng gym nên không lo. Chỉ khi tập ở nhà (chung cư / nhà sát vách): nhảy dây trên thảm cao su dày; bật nhảy (burpee, squat nhảy) đổi sang phiên bản không bật; nếu vẫn ồn, thay nhảy dây bằng "nhảy dây không dây" (vung tay mô phỏng, nhún nhẹ) hoặc chạy nâng gối nhẹ. Đánh bao treo dễ gây tiếng động – ưu tiên bao đứng có đế hoặc shadowboxing.</li>
+        <li><b>Mùa đông</b>: 5h sáng trời tối và rét → tập trong nhà (máy chạy, cầu thang trong tòa nhà). Mặc áo khoác lúc khởi động, cởi dần khi ấm người. Đạp xe ngoài đường chỉ khi trời đã sáng (từ tháng 3, cuối tuần).</li>
+        <li><b>Giấc ngủ là điểm yếu của lịch này</b> (22:30 → 04:50 ≈ 6 giờ 20′). Bù bằng: ngủ trưa 15–20′ mỗi ngày làm việc; Chủ nhật tập muộn hơn (06:00) để ngủ thêm; phòng tối – mát – không điện thoại trên giường; không cà phê sau 14:00; ăn tối xong trước 19:30. Tuần 1–3 có thể hơi mệt – vì vậy giai đoạn 1 cường độ chỉ ở mức vừa.</li>
+        <li><b>Đêm nào ngủ dưới 5,5 giờ</b> (thức khuya, con quấy…) → sáng đó tập nhẹ (đi bộ dốc Zone 2 + giãn cơ) thay buổi nặng, hoặc ngủ thêm và bỏ buổi đó – không tập bù dồn vào hôm sau.</li>
+        <li><b>Mệt tích lũy</b>: 2 tuần liền thấy uể oải, nhịp tim lúc thức dậy cao hơn bình thường ≥ 7 nhịp, hay ốm vặt → tuần kế tiếp đổi buổi Thứ 5 (kickboxing cường độ cao) thành đi bộ dốc Zone 2. Nếu vẫn mệt kéo dài, ưu tiên ngủ đủ hơn là tập đủ.</li>
+        <li><b>Chuẩn bị từ tối</b>: quần áo, bình nước, dây nhảy, găng, đồ ăn mồi đặt sẵn một chỗ → sáng dậy không mất thời gian, không phải suy nghĩ.</li>
+      </ul>
+    </div>
+  </div>
+
+<div class="card" id="toi10">
+    <h3>Chuỗi linh hoạt buổi tối – 21:30, 10 phút, mỗi ngày</h3>
+    <p class="small muted">Làm trên thảm hoặc giường, giãn nhẹ ở mức 5–6/10, không đau nhói, thở chậm bằng bụng. Đây là phần giúp hông mở dần cho đòn đá mà không tốn giờ tập buổi sáng. Không cần ghi vào app.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th style="width:40px">#</th><th>Bài</th><th style="width:120px">Thời gian</th><th>Tác dụng</th></tr>
+      <tr><td>1</td><td><b>Đổi hông 90/90</b> – ngồi, 2 chân gập 90°, xoay 2 gối sang bên kia, không chống tay</td><td>1′ (8–10 lần)</td><td>Xoay hông trong – ngoài (đá vòng cầu, check)</td></tr>
+      <tr><td>2</td><td><b>Giãn đùi sau nằm ngửa</b> – vòng khăn qua bàn chân, kéo chân thẳng lên</td><td>1′/chân</td><td>Đá cao hơn, đỡ đau lưng dưới</td></tr>
+      <tr><td>3</td><td><b>Giãn gập hông quỳ 1 gối</b> – siết mông, đẩy hông tới</td><td>1′/chân</td><td>Mở hông bị bó do ngồi nhiều</td></tr>
+      <tr><td>4</td><td><b>Tư thế ếch</b> – quỳ 4 điểm, 2 gối mở rộng sang 2 bên, đẩy hông lùi chậm</td><td>1′</td><td>Mở háng cho đá thân, teep</td></tr>
+      <tr><td>5</td><td><b>Ngồi bướm</b> – 2 lòng bàn chân áp nhau, lưng thẳng, ấn nhẹ gối</td><td>1′</td><td>Háng, hông</td></tr>
+      <tr><td>6</td><td><b>Xoay cột sống nằm nghiêng (open book)</b> – mở tay trên ra sau, mắt nhìn theo</td><td>1′ (5 lần/bên)</td><td>Ngực – vai – lưng trên, xoay người khi đấm</td></tr>
+      <tr><td>7</td><td><b>Nằm ngửa thở 4″ – 6″</b></td><td>1′</td><td>Thả lỏng, dễ ngủ</td></tr>
+    </table></div>
+    <h3 style="margin-top:14px">Animal flow là gì, xem ở đâu</h3>
+    <p>Các bài "chuyển động như động vật" trong giáo án (bò gấu, khỉ ngang, với tay kiểu cua, đá luồn) theo phong cách của <b>LeoMoves</b> (Leo Moves – huấn luyện viên chuyển động, học trò của Ido Portal, có kênh YouTube và app LeoMoves) và hệ thống <b>Animal Flow</b> của Mike Fitch. Chúng vừa giãn vừa siết cơ, rèn phối hợp tay – chân và xoay hông – rất hợp với kickboxing. Nút ▶ EN ở từng bài tìm thẳng video của LeoMoves; ▶ VI tìm video tiếng Việt. Nên xem bản cho người mới (beginner) trước, rồi tập theo nhịp chậm như anh ấy.</p>
+  </div>
+</section>
+
+<!-- ============ THEO DÕI ============ -->
+<section id="theodoi">
+  <h2>8. Kiểm tra & điều chỉnh</h2>
+  <div class="card">
+    <h3>Bài kiểm tra thể lực (tuần 0, 3, 8, 16, 26)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Chỉ số</th><th>Tuần 0</th><th>Tuần 3</th><th>Tuần 8</th><th>Tuần 16</th><th>Tuần 26</th></tr>
+      <tr><td>Cân nặng (trung bình 7 ngày)</td><td>77</td><td>≤ 75</td><td>~73,5</td><td>~72</td><td>~71</td></tr>
+      <tr><td>Vòng bụng ngang rốn</td><td>đo</td><td>−2 cm</td><td>−3–4 cm</td><td>−5 cm</td><td>−6–8 cm (≤ 90 cm)</td></tr>
+      <tr><td>Chống đẩy tối đa 1 lần</td><td>~30+</td><td>35</td><td>40</td><td>45</td><td>50</td></tr>
+      <tr><td>Plank cẳng tay</td><td>1′</td><td>1′15″</td><td>1′30″</td><td>2′</td><td>2′30″</td></tr>
+      <tr><td>Nhảy dây liên tục</td><td>200 cái</td><td>300</td><td>500</td><td>3′ không vấp</td><td>3 hiệp × 3′</td></tr>
+      <tr><td>Lên – xuống cầu thang gym 20 vòng (tổng thời gian)</td><td>đo</td><td>−5%</td><td>−10%</td><td>−15%</td><td>−20%</td></tr>
+      <tr><td>Shadow / bao giữ đúng kỹ thuật</td><td>—</td><td>6 × 2′</td><td>6 × 2′30″</td><td>6 × 3′</td><td>8 × 3′</td></tr>
+      <tr><td>Nhịp tim nghỉ buổi sáng</td><td>đo</td><td>—</td><td>−2–3</td><td>−4–5</td><td>−5–8</td></tr>
+    </table></div>
+    <p class="small muted">Cân: mỗi sáng, sau đi vệ sinh, trước ăn uống – nhìn trung bình 7 ngày. Cân dao động ±1 kg theo ngày là bình thường (nước, muối) – chỉ nhìn xu hướng tuần.</p>
+  </div>
+
+  <div class="card" id="sodo">
+    <h3>Số đo cơ thể: đo gì, đo thế nào, bao lâu một lần</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Số đo</th><th>Cách đo</th><th>Bao lâu</th></tr>
+      <tr><td><b>Cân nặng</b></td><td>Ngay sau khi dậy và đi vệ sinh, trước ăn uống, chỉ mặc đồ lót. Luôn dùng 1 cân, đặt trên sàn cứng, cùng một chỗ.</td><td>Mỗi sáng – nhìn trung bình 7 ngày</td></tr>
+      <tr><td><b>Nhịp tim lúc thức dậy</b></td><td>Vừa tỉnh, còn nằm, chưa cầm điện thoại: đặt 2 ngón tay lên cổ tay (phía ngón cái), đếm đủ 60 giây. Hoặc xem đồng hồ thông minh.</td><td>Mỗi sáng (tối thiểu 3 sáng/tuần)</td></tr>
+      <tr><td><b>Vòng bụng ngang rốn</b> – số quan trọng nhất với gan nhiễm mỡ</td><td>Đứng thẳng, 2 chân rộng bằng vai, bụng thả lỏng (không hóp). Thở ra bình thường rồi đo, thước đi ngang qua rốn, song song mặt sàn.</td><td>Mỗi sáng Chủ nhật</td></tr>
+      <tr><td><b>Vòng cổ</b></td><td>Ngay dưới yết hầu, thước hơi chếch xuống phía trước. Cùng vòng bụng dùng để ước tính % mỡ.</td><td rowspan="5">Mỗi 4 tuần, cùng ngày chụp ảnh</td></tr>
+      <tr><td><b>Vòng hông</b></td><td>Chỗ mông nở nhất, 2 chân khép, thước song song sàn.</td></tr>
+      <tr><td><b>Vòng ngực</b></td><td>Ngang núm vú, 2 tay thả lỏng, đo cuối nhịp thở ra.</td></tr>
+      <tr><td><b>Vòng đùi phải</b></td><td>Chỗ to nhất, ngay dưới nếp mông; đứng dồn đều 2 chân, cơ đùi thả lỏng.</td></tr>
+      <tr><td><b>Vòng bắp tay phải</b></td><td>Giữa vai và khuỷu, tay buông thẳng, không gồng.</td></tr>
+      <tr><td><b>Ảnh trước – nghiêng – sau</b></td><td>Cùng chỗ, cùng ánh sáng, cùng quần short, đứng thả lỏng. Điện thoại ngang ngực, cách 2–3 m, hẹn giờ 10 giây.</td><td>Mỗi 4 tuần</td></tr>
+    </table></div>
+    <p><b>Lịch đo đủ 6 vòng + chụp ảnh:</b> Thứ 3 22/12/2026 (mốc) · CN 17/01 · 14/02 · 14/03 · 11/04 · 09/05 · 06/06 · 20/06/2027 (kết thúc).</p>
+    <ul>
+      <li><b>Cách đo cho chuẩn:</b> thước dây vải (thước may), sát da nhưng không ấn lún. Mỗi vòng đo 2 lần; lệch quá 0,5 cm thì đo lần 3 và lấy trung bình. Luôn đo theo cùng thứ tự, cùng giờ.</li>
+      <li><b>Mốc cần nhắm:</b> vòng bụng dưới 90 cm (ngưỡng béo bụng của nam người châu Á). Tỉ lệ bụng / chiều cao dưới 0,5, tức bụng dưới 84,5 cm với chiều cao 169 cm.</li>
+      <li><b>% mỡ ước tính</b> (công thức US Navy, từ vòng bụng, vòng cổ và chiều cao) sai số ±3–4%, chỉ dùng để xem xu hướng. <b>Khối nạc = cân × (1 − % mỡ)</b>: cân giảm mà khối nạc giữ nguyên nghĩa là đang mất mỡ, không mất cơ.</li>
+      <li>Ngực, đùi, bắp tay có thể giữ nguyên hoặc tăng nhẹ nhờ tập sức mạnh – đó là dấu hiệu tốt, không phải béo lên.</li>
+    </ul>
+    <p class="small muted">Trong app: cân và nhịp tim nhập ở tab 📝 Ngày, vòng đo và ảnh ở tab 📏 Số đo – mỗi con số chỉ nhập 1 lần, app tự chép sang bài kiểm tra và tính % mỡ.</p>
+  </div>
+
+  <div class="card">
+    <h3>Quy tắc tự điều chỉnh</h3>
+    <ul>
+      <li>Cân trung bình <b>không giảm 2 tuần liền</b> → bớt 1/3 bát cơm tối (≈ −100–150 kcal) <b>hoặc</b> kéo dài đi bộ sau ăn tối từ 15′ lên 25–30′ (≈ +1.500 bước). Chỉ đổi 1 thứ mỗi lần.</li>
+      <li>Giảm <b>&gt; 1 kg/tuần sau tuần 3</b> → ăn thêm 1 bữa phụ đạm (giữ cơ, tránh tăng axit uric).</li>
+      <li>Bài tập quá dễ (RPE &lt; 6) → thêm 1 hiệp hoặc 2 lần lặp. Quá khó, sai kỹ thuật → lùi về liều của giai đoạn trước.</li>
+      <li>Cân đứng nhưng vòng bụng giảm, quần rộng ra → <b>vẫn đang đúng hướng</b> (giảm mỡ, tăng cơ). Đừng cắt thêm calo.</li>
+      <li>Ốm, công tác, bận: tối thiểu 20′/ngày – 10′ nhảy dây + 10′ chống đẩy/squat/plank. "Không bỏ hẳn" quan trọng hơn "tập hoàn hảo".</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Nhật ký cân nặng & vòng bụng <span class="small muted">(lưu trong trình duyệt này)</span></h3>
+    <div class="wform">
+      <label>Ngày<input type="date" id="wDate"></label>
+      <label>Cân nặng (kg)<input type="number" step="0.1" id="wKg" placeholder="77.0"></label>
+      <label>Vòng bụng (cm)<input type="number" step="0.5" id="wWaist" placeholder="tuỳ chọn"></label>
+      <button class="btn" id="wAdd">Lưu</button>
+    </div>
+    <div class="tbl-wrap"><table id="wTable"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>Đánh dấu buổi đã tập <span class="small muted" id="trkSum"></span></h3>
+    <div class="tbl-wrap"><table class="trk" id="trk"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>Dụng cụ nên có</h3>
+    <div class="grid g2">
+      <ul>
+        <li><b>Đã có:</b> máy chạy bộ, dây nhảy, cầu thang; phòng gym có bao đấm, găng, sàn rộng.</li>
+        <li><b>Nên mua ngay:</b> <b>2 cuộn băng quấn tay 4,5 m</b> (luôn quấn dưới găng – bảo vệ cổ tay và khớp ngón, thay giặt luân phiên); găng riêng 12–14 oz nếu găng của gym ẩm/cũ (vệ sinh, chống nấm da); thước dây, cân điện tử.</li>
+        <li><b>Tạ:</b> nếu phòng gym có tạ đơn / tạ ấm thì tập luôn buổi Thứ 3 và Thứ 6 ở đó, không cần mua. Nếu tập ở nhà: 1 cặp tạ đơn điều chỉnh (2–20 kg) hoặc 1 tạ ấm 12–16 kg + thảm tập.</li>
+      </ul>
+      <ul>
+        <li><b>Tùy chọn:</b> bao cát đứng/treo, đồng hồ hoặc dây đeo đo nhịp tim, dây kháng lực.</li>
+        <li><b>Ứng dụng:</b> đồng hồ bấm hiệp boxing (Boxing Interval Timer, Tabata timer) – cài sẵn hiệp 2′/3′ nghỉ 1′.</li>
+        <li>Chưa có tạ: dùng balo đựng sách/chai nước (5–10 kg).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Giáo án mang tính hướng dẫn tập luyện và thay đổi lối sống, không thay thế chỉ định của bác sĩ. Với gan nhiễm mỡ độ 2, men gan cao và axit uric cao, anh nên theo dõi định kỳ với bác sĩ và báo lại nếu có thay đổi thuốc. · Soạn ngày 21/12/2026 – cập nhật: chuyển toàn bộ lịch sang tập sáng sớm 05:00–06:00.
+  </div>
+</footer>
+
+<script>
+/* ======================= DỮ LIỆU ======================= */
+const START = new Date(2026, 11, 21); // Thứ Hai 21/12/2026
+const DELOAD = [8, 16, 22], TESTW = [3, 8, 16, 26];
+const PH = [
+  {name:'Nền tảng', w:[1,3], from:'21/12/2026', to:'10/01/2027', goal:'−2 kg (77 → 75). Học đúng kỹ thuật, thay đổi thói quen ăn uống.', focus:'Kỹ thuật 1-2-3, teep; sức mạnh tay không; Zone 2.', kcal:'1.850 – 1.950 kcal'},
+  {name:'Xây dựng', w:[4,8], from:'11/01/2027', to:'14/02/2027', goal:'−1,5 kg (→ ~73,5). Có Tết 06/02. Tuần 8 giảm tải.', focus:'Thêm uppercut, đá thấp, đá thân, gối; tạ nhẹ; tự quay video sửa kỹ thuật.', kcal:'1.900 – 2.000 kcal'},
+  {name:'Tăng tốc', w:[9,16], from:'15/02/2027', to:'11/04/2027', goal:'−1,5 kg (→ ~72). Từ 01/03 thêm đạp xe. Tuần 16 giảm tải.', focus:'Hiệp 3′ như thi đấu, né – đỡ – phản đòn, Tabata.', kcal:'1.950 – 2.050 kcal'},
+  {name:'Hoàn thiện', w:[17,26], from:'12/04/2027', to:'20/06/2027', goal:'−1 kg (→ ~71). Tuần 22 giảm tải, tuần 26 tổng kết.', focus:'Combo 4–6 đòn, clinch, chuỗi tự vệ, 7–8 hiệp 3′.', kcal:'2.000 – 2.100 kcal (tái cấu trúc cơ thể)'}
+];
+
+/* Hình người que: h=đầu, n=cổ/vai, p=hông, a1/a2=[khuỷu, bàn tay], l1/l2=[gối, bàn chân]
+   *1 = tay/chân phía trước, *2 = phía sau; act = phần đang ra đòn; g = găng; ng = không vẽ sàn; x = SVG phụ */
+const MV = (x, y) => `<path d="M${x} ${y-6}h6M${x+1} ${y}h8M${x} ${y+6}h6" class="mv"/>`;
+const ST_LEGS = {l1:[[72,106],[80,130]], l2:[[48,106],[38,130]]};
+const POSES = {
+  stand:{h:[60,24],n:[60,38],p:[60,78],a1:[[66,58],[68,78]],a2:[[54,58],[52,78]],l1:[[64,104],[65,130]],l2:[[56,104],[55,130]]},
+  stance:{h:[63,32],n:[60,44],p:[57,82],a1:[[72,60],[78,40]],a2:[[60,62],[68,38]],...ST_LEGS,g:1},
+  foot:{h:[63,32],n:[60,44],p:[57,82],a1:[[72,60],[78,40]],a2:[[60,62],[68,38]],...ST_LEGS,g:1,x:'<path d="M28 138 H94" class="arr"/><path d="M92 138 H26" class="arr"/>'},
+  jab:{h:[66,32],n:[63,44],p:[58,82],a1:[[84,44],[104,42]],a2:[[60,62],[68,38]],l1:[[73,106],[82,130]],l2:[[48,106],[38,130]],g:1,act:['a1'],x:MV(110,42)},
+  cross:{h:[70,33],n:[66,45],p:[59,82],a1:[[72,62],[76,40]],a2:[[86,44],[106,42]],l1:[[74,106],[82,130]],l2:[[50,106],[40,128]],g:1,act:['a2'],x:MV(111,42)},
+  hook:{h:[65,32],n:[62,44],p:[58,82],a1:[[80,42],[94,50]],a2:[[60,62],[68,38]],...ST_LEGS,g:1,act:['a1'],x:'<path d="M70 20 Q100 16 103 40" class="arr"/>'},
+  upper:{h:[64,36],n:[60,48],p:[56,86],a1:[[70,64],[74,42]],a2:[[70,78],[84,56]],l1:[[74,108],[82,130]],l2:[[46,110],[38,130]],g:1,act:['a2'],x:'<path d="M80 98 Q96 86 93 62" class="arr"/>'},
+  teep:{h:[50,34],n:[54,46],p:[60,84],a1:[[64,60],[68,40]],a2:[[56,62],[60,40]],l1:[[80,76],[106,80]],l2:[[56,108],[54,130]],g:1,act:['l1'],x:MV(110,80)},
+  rkick:{h:[46,38],n:[52,50],p:[62,84],a1:[[60,64],[60,44]],a2:[[44,64],[32,76]],l1:[[66,108],[64,130]],l2:[[84,72],[108,64]],g:1,act:['l2'],x:'<path d="M38 116 Q66 130 90 100" class="arr"/>'},
+  lowkick:{h:[50,34],n:[55,46],p:[61,84],a1:[[64,62],[66,42]],a2:[[46,62],[36,74]],l1:[[64,108],[62,130]],l2:[[82,96],[106,108]],g:1,act:['l2'],x:'<path d="M36 124 Q70 138 98 120" class="arr"/>'},
+  knee:{h:[66,34],n:[62,46],p:[58,84],a1:[[74,58],[88,52]],a2:[[70,62],[86,58]],l1:[[56,108],[54,130]],l2:[[82,72],[72,98]],g:1,act:['l2'],x:MV(92,72)},
+  check:{h:[61,32],n:[59,44],p:[57,82],a1:[[70,62],[76,40]],a2:[[62,62],[68,38]],l1:[[74,84],[80,110]],l2:[[54,106],[52,130]],g:1,act:['l1']},
+  slip:{h:[76,44],n:[68,54],p:[56,86],a1:[[80,68],[86,50]],a2:[[70,72],[78,52]],l1:[[74,108],[82,130]],l2:[[46,110],[38,130]],g:1,x:'<circle cx="64" cy="32" r="9" class="ghost"/><path d="M70 26 Q80 28 82 36" class="arr"/>'},
+  fence:{h:[62,28],n:[60,40],p:[58,80],a1:[[72,50],[86,44]],a2:[[68,54],[82,50]],l1:[[70,104],[78,130]],l2:[[50,104],[42,130]],act:['a1','a2']},
+  bag:{h:[66,32],n:[63,44],p:[58,82],a1:[[84,44],[103,42]],a2:[[60,62],[68,38]],l1:[[73,106],[82,130]],l2:[[48,106],[38,130]],g:1,act:['a1'],x:'<rect x="104" y="18" width="15" height="74" rx="6" class="prop"/><line x1="111" y1="0" x2="111" y2="18" class="propl"/>'},
+  bagkick:{h:[46,38],n:[52,50],p:[62,84],a1:[[60,64],[60,44]],a2:[[44,64],[32,76]],l1:[[66,108],[64,130]],l2:[[84,72],[104,64]],g:1,act:['l2'],x:'<rect x="103" y="18" width="15" height="74" rx="6" class="prop"/><line x1="110" y1="0" x2="110" y2="18" class="propl"/><path d="M38 116 Q66 130 90 100" class="arr"/>'},
+  bagknee:{h:[66,34],n:[62,46],p:[58,84],a1:[[74,58],[88,52]],a2:[[70,62],[86,58]],l1:[[56,108],[54,130]],l2:[[80,72],[72,98]],g:1,act:['l2'],x:'<rect x="86" y="18" width="15" height="74" rx="6" class="prop"/><line x1="93" y1="0" x2="93" y2="18" class="propl"/>'},
+  pushup:{h:[100,97],n:[89,102],p:[52,114],a1:[[90,116],[90,130]],a2:[[88,116],[88,130]],l1:[[33,121],[14,129]],l2:[[33,121],[14,129]],x:'<path d="M110 110 V124" class="arr"/>'},
+  squat:{h:[68,48],n:[62,60],p:[46,96],a1:[[76,62],[92,62]],a2:[[74,64],[90,64]],l1:[[72,100],[68,130]],l2:[[70,102],[64,130]]},
+  lunge:{h:[58,46],n:[58,58],p:[58,96],a1:[[62,76],[64,94]],a2:[[54,76],[52,94]],l1:[[82,102],[82,130]],l2:[[52,124],[26,128]]},
+  rdl:{h:[90,56],n:[80,62],p:[52,76],a1:[[80,82],[82,100]],a2:[[78,82],[80,100]],l1:[[56,104],[54,130]],l2:[[54,104],[52,130]],x:'<rect x="72" y="98" width="18" height="6" rx="2" class="prop"/>'},
+  row:{h:[92,56],n:[82,62],p:[52,78],a1:[[68,58],[74,80]],a2:[[82,80],[82,98]],l1:[[58,104],[56,130]],l2:[[54,104],[50,130]],act:['a1'],x:'<rect x="66" y="79" width="16" height="6" rx="2" class="prop"/><rect x="74" y="97" width="16" height="6" rx="2" class="prop"/>'},
+  plank:{h:[101,104],n:[90,108],p:[54,116],a1:[[90,130],[104,130]],a2:[[88,130],[102,130]],l1:[[34,122],[14,128]],l2:[[34,122],[14,128]]},
+  sideplank:{h:[101,96],n:[91,104],p:[54,116],a1:[[92,88],[93,70]],a2:[[91,130],[104,130]],l1:[[34,122],[14,128]],l2:[[34,122],[16,126]],act:['a1']},
+  deadbug:{h:[98,121],n:[87,124],p:[52,124],a1:[[87,110],[87,96]],a2:[[100,116],[114,112]],l1:[[52,104],[34,104]],l2:[[34,118],[12,120]],act:['a2','l2']},
+  birddog:{h:[95,92],n:[84,98],p:[50,100],a1:[[98,96],[113,94]],a2:[[84,114],[84,130]],l1:[[32,100],[12,100]],l2:[[50,130],[28,130]],act:['a1','l1']},
+  glutebridge:{h:[103,122],n:[92,124],p:[60,104],a1:[[80,129],[68,130]],a2:[[80,129],[68,130]],l1:[[38,96],[34,130]],l2:[[38,96],[34,130]],x:'<path d="M60 92 V80" class="arr"/>'},
+  mtclimber:{h:[98,96],n:[87,100],p:[54,108],a1:[[88,115],[88,130]],a2:[[86,115],[86,130]],l1:[[34,118],[14,128]],l2:[[74,112],[62,126]],act:['l2']},
+  burpee:{h:[60,24],n:[60,38],p:[60,76],a1:[[72,26],[78,10]],a2:[[48,26],[42,10]],l1:[[64,100],[66,120]],l2:[[56,100],[54,120]],x:'<path d="M50 136 h20" class="mv"/>'},
+  highknees:{h:[60,22],n:[60,36],p:[60,76],a1:[[68,54],[76,42]],a2:[[52,56],[48,72]],l1:[[78,78],[74,102]],l2:[[60,104],[60,130]],act:['l1']},
+  rope:{h:[60,22],n:[60,36],p:[60,76],a1:[[70,56],[78,72]],a2:[[50,56],[42,72]],l1:[[63,102],[63,124]],l2:[[57,102],[57,124]],x:'<path d="M78 72 C112 112 94 129 60 129 C26 129 8 112 42 72" class="rope"/>'},
+  walk:{h:[60,26],n:[58,38],p:[54,78],a1:[[64,56],[70,70]],a2:[[50,56],[44,68]],l1:[[66,100],[70,122]],l2:[[50,102],[40,126]],ng:1,x:'<path d="M6 133 L112 115" class="propl"/><path d="M104 117 L98 66 L112 62" class="propl"/>'},
+  walkf:{h:[60,24],n:[58,38],p:[56,78],a1:[[66,56],[72,70]],a2:[[50,56],[44,70]],l1:[[68,102],[74,130]],l2:[[50,104],[40,130]]},
+  stairs:{h:[66,12],n:[64,24],p:[60,62],a1:[[72,40],[76,54]],a2:[[56,40],[52,54]],l1:[[80,74],[82,96]],l2:[[54,88],[52,114]],ng:1,x:'<path d="M4 132 H40 V114 H70 V96 H100 V78 H118" class="propl"/>'},
+  bike:{h:[88,36],n:[80,46],p:[52,76],a1:[[86,58],[92,70]],a2:[[84,58],[90,70]],l1:[[70,90],[64,110]],l2:[[64,98],[54,120]],ng:1,x:'<circle cx="26" cy="112" r="18" class="propl"/><circle cx="98" cy="112" r="18" class="propl"/><path d="M26 112 L50 84 L86 80 L98 112 M50 84 L60 112 L26 112 M60 112 L86 80 M86 80 L90 70 M44 80 H58" class="propl"/>'},
+  beast:{h:[98,86],n:[88,92],p:[52,90],a1:[[90,110],[94,130]],a2:[[86,110],[88,130]],l1:[[62,116],[44,130]],l2:[[58,116],[38,130]],ng:0,act:['a1','l2'],x:'<path d="M60 70 H96" class="arr"/>'},
+  crab:{h:[94,100],n:[84,98],p:[52,84],a1:[[74,76],[64,56]],a2:[[88,114],[92,130]],l1:[[36,98],[30,130]],l2:[[40,100],[36,130]],act:['a1'],x:'<path d="M58 50 Q70 38 84 46" class="arr"/>'},
+  ape:{h:[60,62],n:[60,76],p:[52,102],a1:[[76,100],[90,128]],a2:[[66,104],[78,128]],l1:[[72,104],[68,130]],l2:[[38,108],[42,130]],act:['a1','a2'],x:'<path d="M30 46 H98" class="arr"/>'},
+  kickthrough:{h:[90,90],n:[80,96],p:[46,106],a1:[[82,114],[84,130]],a2:[[74,80],[70,62]],l1:[[66,118],[100,126]],l2:[[30,116],[18,130]],act:['l1'],x:'<path d="M56 110 Q80 104 104 116" class="arr"/>'},
+  legswing:{h:[54,24],n:[54,38],p:[54,78],a1:[[70,48],[86,44]],a2:[[46,58],[42,74]],l1:[[70,94],[90,100]],l2:[[54,104],[54,130]],act:['l1'],x:'<rect x="88" y="16" width="15" height="74" rx="6" class="prop"/><line x1="95" y1="0" x2="95" y2="16" class="propl"/><path d="M48 128 Q74 132 96 110" class="arr"/>'},
+  cossack:{h:[42,58],n:[44,70],p:[44,100],a1:[[58,80],[70,74]],a2:[[54,84],[68,80]],l1:[[30,110],[38,130]],l2:[[76,116],[106,128]],act:['l2']},
+  hip9090:{h:[58,58],n:[58,72],p:[58,112],a1:[[72,90],[84,104]],a2:[[46,90],[36,104]],l1:[[86,126],[104,116]],l2:[[34,126],[24,112]]},
+  stretch:{h:[80,58],n:[72,68],p:[54,100],a1:[[76,50],[80,32]],a2:[[70,88],[72,126]],l1:[[80,102],[82,130]],l2:[[38,120],[16,128]],act:['a1']}
+};
+
+/* Thư viện bài tập: n tên, f hình, c điểm kỹ thuật, e lỗi hay gặp, vi/en từ khóa video, g nhóm */
+const EX = {
+  mob:{n:'Xoay khớp toàn thân',f:'stand',c:'Cổ, vai, cổ tay, hông, gối, cổ chân – mỗi khớp 10 vòng mỗi chiều, biên độ tăng dần.',vi:'bài tập xoay khớp khởi động toàn thân',en:'full body joint mobility warm up',g:'fit'},
+  rope:{n:'Nhảy dây',f:'rope',c:'Nhảy thấp 2–3 cm bằng mũi chân, gối hơi chùng, khuỷu sát sườn, quay dây bằng cổ tay.',e:'Nhảy quá cao, tiếp đất bằng gót, quay cả cánh tay.',vi:'hướng dẫn nhảy dây đúng kỹ thuật',en:'jump rope technique for beginners',g:'fit'},
+  stance:{n:'Thủ thế (orthodox)',f:'stance',c:'Chân trái trước, 2 bàn chân rộng bằng vai, chéo khoảng 45°, gót sau nhấc nhẹ. Găng che cằm, khuỷu khép sườn, cằm cúi, mắt nhìn qua găng.',e:'Hai chân thẳng hàng (dễ mất thăng bằng), hạ tay khi mỏi.',vi:'thế đứng thủ thế kickboxing cơ bản',en:'kickboxing stance for beginners',g:'kb'},
+  foot:{n:'Bộ pháp (bước – kéo)',f:'foot',c:'Đi hướng nào thì chân phía đó bước trước, chân kia kéo theo; giữ khoảng cách 2 chân. Không bắt chéo chân, không nhảy cao.',e:'Bắt chéo chân, đứng dồn trọng tâm lên gót.',vi:'bộ pháp di chuyển kickboxing cơ bản',en:'kickboxing footwork drills beginner',g:'kb'},
+  jab:{n:'Jab – đấm thẳng tay trước (1)',f:'jab',c:'Đấm thẳng từ cằm, xoay nắm úp khi chạm, vai trước che cằm, thu về đúng đường đi ra.',e:'Kéo tay ra sau lấy đà, tay sau rời cằm.',vi:'cách đấm jab kickboxing',en:'how to throw a jab boxing',g:'kb'},
+  cross:{n:'Cross – đấm thẳng tay sau (2)',f:'cross',c:'Xoay gót chân sau + xoay hông, lực đi từ chân lên vai. Tay trước về che cằm.',e:'Chỉ dùng tay, không xoay hông; đổ người quá trước.',vi:'cách đấm thẳng tay sau cross kickboxing',en:'how to throw a cross boxing',g:'kb'},
+  hook:{n:'Hook – đấm móc (3/4)',f:'hook',c:'Khuỷu nâng ngang vai, cẳng tay song song sàn, xoay hông và bàn chân cùng bên. Đòn ngắn, gọn.',e:'Vung tay rộng, kéo tay ra sau trước khi đấm.',vi:'cách đấm móc hook kickboxing',en:'how to throw a lead hook boxing',g:'kb'},
+  upper:{n:'Uppercut – đấm móc lên (5/6)',f:'upper',c:'Hạ nhẹ gối, đẩy lực từ chân và hông lên, lòng nắm tay hướng về phía mình.',e:'Hạ tay quá thấp lấy đà, lộ cằm.',vi:'cách đấm móc lên uppercut',en:'how to throw an uppercut boxing',g:'kb'},
+  teep:{n:'Teep – đá đẩy chân trước',f:'teep',c:'Nâng gối lên ngực rồi đẩy bàn chân thẳng ra (đệm bàn chân), đẩy hông về trước, tay giữ guard.',e:'Đá vẩy mà không đẩy hông; ngả người quá sau.',vi:'đá đẩy teep muay thai',en:'how to teep push kick muay thai',g:'kb'},
+  rkick:{n:'Đá vòng cầu thân (body kick)',f:'rkick',c:'Bước chân trước chếch ra ngoài, xoay gót chân trụ, quét bằng ống quyển, hông xoay hết. Tay cùng bên vung xuống để cân bằng.',e:'Đá bằng mu bàn chân (dễ đau); không xoay chân trụ → hại gối.',vi:'đá vòng cầu kickboxing cho người mới',en:'how to throw a roundhouse kick beginner',g:'kb'},
+  lowkick:{n:'Đá thấp (low kick)',f:'lowkick',c:'Như vòng cầu nhưng nhắm xuống đùi ngoài đối thủ, chạm bằng ống quyển, cắt xuyên qua mục tiêu. Thường đi sau 1-2.',e:'Đá thẳng chân, không xoay hông.',vi:'đá low kick kickboxing',en:'how to throw a low kick kickboxing',g:'kb'},
+  knee:{n:'Đòn gối (knee)',f:'knee',c:'Hai tay kéo xuống (như kéo đầu đối thủ), đẩy hông về trước, nhón chân trụ, mũi chân hướng xuống.',e:'Cúi người theo gối, không đẩy hông.',vi:'đòn gối muay thai cơ bản',en:'muay thai knee strike tutorial',g:'kb'},
+  check:{n:'Đỡ đá bằng ống quyển (check)',f:'check',c:'Nâng gối chân trước chếch ra ngoài, gối gần chạm khuỷu cùng bên, ống quyển hướng ra trước. Tay giữ guard.',e:'Đứng yên chịu đòn, hoặc nhấc chân nhưng hạ tay.',vi:'cách đỡ đá ống quyển check kick',en:'how to check a kick muay thai',g:'kb'},
+  slip:{n:'Né đầu (slip) & luồn (roll)',f:'slip',c:'Slip: xoay vai + hơi chùng gối để đầu lệch khỏi đường đấm khoảng 1 nắm tay. Roll: hạ gối vẽ chữ U dưới đòn móc. Mắt luôn nhìn đối thủ.',e:'Gập lưng cúi đầu, nhắm mắt.',vi:'kỹ thuật né đòn slip roll boxing',en:'how to slip and roll punches boxing',g:'kb'},
+  fence:{n:'Tư thế "hàng rào" (fence)',f:'fence',c:'Đứng chếch người như thủ thế, 2 bàn tay mở trước ngực như đang nói "bình tĩnh". Giữ khoảng cách 1 sải tay, sẵn sàng đẩy – đấm – thoát.',vi:'tư thế fence tự vệ',en:'self defense fence position',g:'kb'},
+  shadow:{n:'Shadowboxing (đánh bóng)',f:'cross',c:'Tưởng tượng đối thủ trước mặt; sau mỗi combo phải di chuyển hoặc phòng thủ. Thở ra theo mỗi đòn.',vi:'shadowboxing kickboxing cho người mới',en:'kickboxing shadowboxing workout beginner',g:'kb'},
+  bag:{n:'Đánh bao (đấm)',f:'bag',c:'Luôn quấn băng tay dưới găng. Chạm bằng 2 khớp ngón trỏ – giữa, cổ tay thẳng. Đứng cách bao 1 cánh tay duỗi; đánh xong lùi ra hoặc xoay góc. Tuần 1–2 chỉ 50–60% lực để cổ tay, khớp ngón quen dần.',e:'Gập cổ tay, chạm bằng khớp ngón út; đứng sát bao đẩy thay vì đánh; ôm bao để nghỉ.',vi:'bài tập đánh bao cát kickboxing cho người mới',en:'heavy bag workout kickboxing beginner',g:'kb'},
+  bagkick:{n:'Đá bao bằng ống quyển',f:'bagkick',c:'Chạm bao bằng 1/3 dưới ống quyển, xoay chân trụ, hông xoay hết. Ống quyển cần thời gian thích nghi: 2–3 tuần đầu đá 50% lực rồi tăng dần; bầm nhẹ là bình thường, đau nhói thì dừng.',e:'Đá bằng mu bàn chân hoặc ngón chân → dễ bong gân, gãy ngón.',vi:'cách đá bao cát bằng ống quyển',en:'how to kick a heavy bag with your shin',g:'kb'},
+  bagknee:{n:'Gối vào bao (ôm bao)',f:'bagknee',c:'Hai tay ôm/kéo phía trên bao như kéo đầu đối thủ, đẩy hông vào, chạm bằng đầu gối, đổi chân liên tục.',e:'Cúi gập người, gối chạm bằng đùi thay vì đầu gối.',vi:'đánh gối vào bao cát muay thai',en:'muay thai knees on heavy bag',g:'kb'},
+  pushup:{n:'Chống đẩy',f:'pushup',c:'Thân thẳng từ đầu đến gót, siết mông – bụng, khuỷu tạo góc ~45° với thân, ngực xuống gần sàn.',e:'Võng lưng, hông nhô cao, mở khuỷu 90°.',vi:'chống đẩy đúng kỹ thuật',en:'perfect push up form',g:'fit'},
+  squat:{n:'Squat / Goblet squat',f:'squat',c:'Chân rộng bằng vai, đẩy hông ra sau, gối theo hướng mũi chân, lưng thẳng, xuống đến đùi song song sàn.',e:'Gối đổ vào trong, nhấc gót, gù lưng.',vi:'goblet squat đúng kỹ thuật',en:'goblet squat form',g:'fit'},
+  lunge:{n:'Lunge lùi / Bulgarian split squat',f:'lunge',c:'Bước lùi dài, hạ gối sau gần chạm sàn, gối trước trên cổ chân, thân thẳng. Đẩy bằng gót chân trước để đứng lên.',e:'Gối trước đổ vào trong, nghiêng người.',vi:'reverse lunge đúng kỹ thuật',en:'reverse lunge form',g:'fit'},
+  rdl:{n:'Gập hông RDL',f:'rdl',c:'Gối hơi chùng, đẩy hông ra sau như đóng cửa bằng mông, lưng thẳng, tạ trượt sát đùi, cảm nhận căng đùi sau.',e:'Gù lưng; gập gối như squat.',vi:'romanian deadlift tạ đơn',en:'dumbbell romanian deadlift form',g:'fit'},
+  row:{n:'Kéo tạ (row)',f:'row',c:'Lưng thẳng, kéo khuỷu về phía hông, siết bả vai 1″ ở điểm cao nhất.',e:'Giật người, nhún vai lên tai.',vi:'kéo tạ đơn một tay tập lưng',en:'one arm dumbbell row form',g:'fit'},
+  plank:{n:'Plank cẳng tay',f:'plank',c:'Khuỷu dưới vai, siết mông + bụng như sắp bị đấm vào bụng, thân thẳng, thở đều.',e:'Võng lưng hoặc chổng mông.',vi:'plank đúng kỹ thuật',en:'plank proper form',g:'fit'},
+  sideplank:{n:'Plank nghiêng',f:'sideplank',c:'Khuỷu dưới vai, hông đẩy cao thành đường thẳng từ đầu đến chân.',e:'Hông xệ xuống.',vi:'plank nghiêng side plank',en:'side plank form',g:'fit'},
+  deadbug:{n:'Dead bug',f:'deadbug',c:'Lưng dưới ép sát sàn suốt bài; duỗi tay – chân đối diện thật chậm, thở ra khi duỗi.',e:'Lưng dưới bị cong lên khỏi sàn.',vi:'bài tập dead bug',en:'dead bug exercise',g:'fit'},
+  birddog:{n:'Bird-dog',f:'birddog',c:'Quỳ 4 điểm, duỗi tay & chân đối diện thành đường thẳng, giữ hông không xoay.',e:'Vung chân quá cao, ưỡn lưng.',vi:'bài tập bird dog',en:'bird dog exercise form',g:'fit'},
+  glutebridge:{n:'Cầu mông (glute bridge)',f:'glutebridge',c:'Đẩy bằng gót, siết mông 2″ ở đỉnh, không ưỡn lưng.',e:'Đẩy bằng mũi chân, ưỡn lưng thay vì dùng mông.',vi:'bài tập cầu mông glute bridge',en:'glute bridge form',g:'fit'},
+  mtclimber:{n:'Leo núi (mountain climber)',f:'mtclimber',c:'Tay dưới vai, kéo gối về ngực luân phiên, hông thấp ngang vai.',e:'Chổng mông, vai lùi sau tay.',vi:'mountain climber đúng kỹ thuật',en:'mountain climber exercise form',g:'fit'},
+  burpee:{n:'Burpee',f:'burpee',c:'Ngồi xuống – bật chân ra plank – thu chân – đứng lên (bật nhảy). Tiếp đất nhẹ, gối mềm.',e:'Võng lưng khi bật ra plank.',vi:'burpee cho người mới',en:'burpee for beginners modification',g:'fit'},
+  highknees:{n:'Chạy nâng cao gối',f:'highknees',c:'Gối lên ngang hông, tiếp đất bằng mũi chân, tay đánh theo nhịp.',vi:'chạy nâng cao đùi tại chỗ',en:'high knees exercise',g:'fit'},
+  walk:{n:'Đi bộ dốc trên máy',f:'walk',c:'Đứng thẳng, bước ngắn, KHÔNG bám tay vịn (giảm 20–30% hiệu quả).',vi:'đi bộ dốc máy chạy bộ đốt mỡ',en:'incline treadmill walking form',g:'fit'},
+  walkf:{n:'Đi bộ nhanh ngoài trời',f:'walkf',c:'Đi nhanh vừa, vẫn nói chuyện được.',vi:'đi bộ nhanh đúng cách giảm cân',en:'brisk walking technique',g:'fit'},
+  stairs:{n:'Leo cầu thang / Step-up',f:'stairs',c:'Đặt cả bàn chân lên bậc, đẩy bằng gót, thân thẳng, không vịn tay.',vi:'leo cầu thang bộ tập thể lực',en:'stair climbing workout',g:'fit'},
+  bike:{n:'Đạp xe Zone 2',f:'bike',c:'Nhịp đạp đều 80–90 vòng/phút, nhịp tim 110–128.',vi:'đạp xe zone 2 đốt mỡ',en:'zone 2 cycling explained',g:'fit'},
+  stretch:{n:'Giãn cơ (world’s greatest stretch)',f:'stretch',c:'Giãn bắp chân, đùi trước, đùi sau, hông, ngực – vai, mỗi tư thế 30″. Thở bụng: hít 4″ – thở 6″.',vi:'bài giãn cơ sau tập toàn thân',en:'worlds greatest stretch',g:'fit'},
+  beast:{n:'Bò gấu (bear crawl) – Animal flow',f:'beast',c:'Quỳ 4 điểm, nhấc gối cách sàn 2–3 cm, lưng phẳng như mặt bàn. Bò tiến – lùi bằng tay và chân đối diện, bước ngắn, chậm; hông không lắc.',e:'Chổng mông cao, gối chạm sàn, nín thở.',vi:'bò gấu bear crawl animal flow',en:'leomoves bear crawl beginner',g:'fit'},
+  ape:{n:'Khỉ ngang (lateral ape)',f:'ape',c:'Ngồi xổm sâu, 2 tay chống sàn bên cạnh. Chuyển trọng tâm lên 2 tay, nhấc hông, nhảy nhẹ 2 chân sang ngang rồi tiếp đất mềm, về lại ngồi xổm. Mở hông rất tốt cho đá.',e:'Tiếp đất nặng, gót nhấc khỏi sàn khi ngồi xổm.',vi:'lateral ape bài tập khỉ ngang',en:'leomoves lateral ape',g:'fit'},
+  crab:{n:'Với tay kiểu cua (crab reach)',f:'crab',c:'Ngồi, 2 tay chống sau, bàn chân trên sàn. Đẩy hông lên cao, 1 tay với qua đầu xoay ngực mở ra sau, mắt nhìn theo tay. Mở ngực – vai, giãn gập hông.',e:'Hông không đẩy lên, chỉ vung tay.',vi:'crab reach animal flow',en:'leomoves crab reach',g:'fit'},
+  kickthrough:{n:'Đá luồn (side kickthrough)',f:'kickthrough',c:'Từ tư thế bò gấu, nhấc 1 tay, xoay người, luồn chân đối diện qua dưới thân rồi duỗi thẳng ra như đá; quay về tư thế bò gấu, đổi bên. Luyện xoay hông và thăng bằng như khi tung đòn đá.',e:'Làm nhanh, mất kiểm soát; hông xệ.',vi:'side kickthrough animal flow',en:'leomoves kick through animal movement',g:'fit'},
+  legswing:{n:'Đung đưa chân (leg swing)',f:'legswing',c:'Vịn bao hoặc tường, đung đưa chân trước – sau rồi sang ngang, biên độ tăng dần, thân trên đứng yên. Khởi động động cho đòn đá.',e:'Vung giật mạnh ngay từ đầu, cong lưng theo chân.',vi:'đung đưa chân khởi động đá',en:'leg swings warm up for kicks',g:'fit'},
+  slowkick:{n:'Đá chậm giữ chân trên bao (slow kick)',f:'bagkick',c:'Đá vòng cầu thật chậm (khoảng 30% tốc độ) đến khi ống quyển chạm bao, giữ 2″ ở đúng tư thế, thu chân về thủ thế. Luyện linh hoạt chủ động và thăng bằng – càng chậm càng khó.',e:'Đổ người ra sau, không xoay chân trụ, tay hạ khỏi cằm.',vi:'đá chậm tăng độ dẻo kickboxing',en:'slow motion kick drill flexibility muay thai',g:'kb'},
+  cossack:{n:'Squat nghiêng (cossack squat)',f:'cossack',c:'Đứng chân rộng gấp đôi vai, hạ người sang 1 bên, chân kia duỗi thẳng mũi chân hướng lên. Gót chân gập không nhấc. Mở háng cho đá thân.',e:'Gót chân gập nhấc khỏi sàn, gù lưng.',vi:'cossack squat hướng dẫn',en:'cossack squat for beginners',g:'fit'},
+  hip9090:{n:'Đổi hông 90/90',f:'hip9090',c:'Ngồi, 2 chân gập 90° (1 chân trước, 1 chân sau). Xoay 2 gối sang bên kia mà không dùng tay chống, ngồi thẳng lưng. Cải thiện xoay hông trong – ngoài cho đá và check.',e:'Gù lưng, ngả hẳn ra sau.',vi:'bài tập 90 90 xoay hông',en:'90 90 hip switch mobility',g:'fit'},
+  stand:{n:'Vận động nhẹ',f:'stand',c:''}
+};
+
+/* Giá trị dạng [GĐ1, GĐ2, GĐ3, GĐ4] hoặc 1 giá trị cho mọi giai đoạn; null = ẩn ở giai đoạn đó */
+const R2 = ['2′','2′30″','3′','3′'];
+const DAYS = [
+ {s:'T2', d:'Thứ Hai', time:'05:00 – 06:00', title:'Kickboxing kỹ thuật + Bao + Nhảy dây', dur:'60′', int:'Vừa', tag:'kb', tagn:'Kickboxing',
+  extra:'Tại phòng gym – mang băng quấn tay · Dậy 04:50, trước tập: ½ quả chuối + 300 ml nước · Không chống đẩy thêm trong ngày (đã đấm bao, vai cần nghỉ)',
+  b:[
+   {t:'00:00–10:00', h:'Khởi động', r:[
+     {x:'mob', d:'2′'},
+     {x:'rope', d:['3 × 1′ · nghỉ 30″','3 × 1′30″ · nghỉ 30″','3 × 2′ · nghỉ 30″','2 × 3′ · nghỉ 30″'], t:'Nhịp nhẹ 2 chân, nhón mũi.'},
+     {x:'legswing', d:'1 × 10/chân mỗi hướng'},
+     {x:'foot', d:'2′', t:'Tiến – lùi – sang trái – sang phải, luôn giữ thủ thế.'}]},
+   {t:'10:00–35:00', h:'Kỹ thuật: shadow trước gương → áp dụng trên bao',
+    note:['6 hiệp × 2′ · nghỉ 1′. Hiệp 1 tập bộ pháp trên sàn. Hiệp 2–6: 45″ đầu shadow trước gương để soi kỹ thuật → phần còn lại đánh đúng đòn đó trên bao, 50–60% lực. ĐÚNG trước, NHANH sau. Quay video 1 hiệp để tự sửa.','6 hiệp × 2′30″ · nghỉ 1′. Hiệp 2–6: 45″ shadow → bao 60–70% lực.','6 hiệp × 3′ · nghỉ 1′. Hiệp 2–6: 30″ shadow → bao 70–80% lực, di chuyển vòng quanh bao.','6 hiệp × 3′ · nghỉ 45″. Hiệp 2–6 gần như toàn bộ trên bao, 80% lực, đánh xong là xoay góc.'], r:[
+     {x:['stance','foot','foot','foot'], n:['Hiệp 1 · Thủ thế & bộ pháp','Hiệp 1 · Bộ pháp + jab khi tiến','Hiệp 1 · Bộ pháp xoay góc (pivot) + 1-2','Hiệp 1 · Vào – ra cự ly + 1-1-2'], d:R2},
+     {x:['jab','upper','slip','cross'], n:['Hiệp 2 · Jab (1) – jab đơn & jab đôi','Hiệp 2 · Uppercut: 1-2-5-2','Hiệp 2 · Né đầu + phản: slip → 2-3-2','Hiệp 2 · Combo 6 đòn: 1-2-3-2-5-2'], d:R2},
+     {x:['cross','lowkick','lowkick','check'], n:['Hiệp 3 · Cross (2): 1-2','Hiệp 3 · Đá thấp: 1-2 → low kick','Hiệp 3 · 1-2-3 → low kick','Hiệp 3 · Check → 2-3 → low kick'], d:R2},
+     {x:['hook','rkick','rkick','rkick'], n:['Hiệp 4 · Hook trước (3): 1-2-3','Hiệp 4 · Đá thân: 1-2 → body kick','Hiệp 4 · 1-2-3-2 → body kick','Hiệp 4 · Teep → 1-2-3 → body kick'], d:R2},
+     {x:['teep','knee','knee','knee'], n:['Hiệp 5 · Teep chân trước','Hiệp 5 · Gối: 1-2 → gối sau','Hiệp 5 · Teep → 1-2 → gối','Hiệp 5 · Clinch: kéo đầu → 2 gối → đẩy ra → 1-2'], d:R2},
+     {x:'shadow', n:['Hiệp 6 · Tự do: 1 / 1-2 / 1-2-3 / teep','Hiệp 6 · Tự do – mọi đòn đã học','Hiệp 6 · Tự do: tấn công – phòng thủ – phản đòn','Hiệp 6 · Như đấu thật, 20″ cuối dồn đòn'], d:R2}]},
+   {t:'35:00–50:00', h:'Thể lực: nhảy dây + bao tốc độ', r:[
+     {x:'rope', n:'Nhảy dây biến tốc', d:['6 × (30″ nhanh + 30″ chậm)','8 × (40″ nhanh + 20″ chậm)','10 × (40″ / 20″) · có nhảy đổi chân','12 × (45″ / 15″) · thử nhảy đúp'], t:'Nhịp nhanh: RPE 8. Nhịp chậm: vẫn nhảy nhẹ, không dừng.'},
+     {x:'bag', n:'Đấm bao tốc độ (1-2 liên tục)', d:['3 × 20″ · nghỉ 40″','4 × 20″ · nghỉ 40″','4 × 30″ · nghỉ 30″','5 × 30″ · nghỉ 30″'], t:'Đòn nhanh, gọn, lực vừa – ưu tiên tốc độ. Thu tay về cằm sau mỗi đòn, thở ra mỗi cú đấm.'}]},
+   {t:'50:00–55:00', h:'Bụng – lõi (core)', r:[
+     {x:'plank', d:['3 × 45″ · nghỉ 30″','3 × 60″ · nghỉ 30″','3 × 75″ · nghỉ 40″','3 × 90″ · nghỉ 45″']},
+     {x:'deadbug', d:['2 × 8/bên · nghỉ 20″','3 × 10/bên · nghỉ 20″','3 × 12/bên · nghỉ 20″','3 × 12/bên (chậm 3″) · nghỉ 20″']}]},
+   {t:'55:00–60:00', h:'Đá chậm trên bao + giãn cơ', r:[
+     {x:'slowkick', d:['1 × 5/chân','2 × 5/chân','2 × 5/chân','2 × 6/chân']},
+     {x:'stretch', d:'3′'}]}
+  ]},
+ {s:'T3', d:'Thứ Ba', time:'05:00 – 06:00', title:'Sức mạnh toàn thân A + Bao nhẹ', dur:'60′', int:'Vừa – cao', tag:'st', tagn:'Sức mạnh',
+  extra:'Dậy 04:50, trước tập: 1 lát bánh mì hoặc ½ quả chuối + nước · Không chống đẩy thêm trong ngày (đã có trong buổi tập).',
+  b:[
+   {t:'00:00–08:00', h:'Khởi động', r:[
+     {x:'mob', d:'2′'},{x:'rope', d:'2′ nhẹ'},{x:'glutebridge', d:'1 × 15'},{x:'squat', n:'Squat tay không, chậm', d:'1 × 10'}]},
+   {t:'08:00–40:00', h:'Sức mạnh chính (superset)',
+    note:['Làm A1 xong sang ngay A2 (không nghỉ), rồi nghỉ 90″ = 1 hiệp; đủ số hiệp mới sang cặp B (nghỉ 90″), cặp C (nghỉ 60″). GĐ1 là giai đoạn làm quen: mỗi hiệp dừng khi còn làm thêm được 3 lần (RPE 7), không cố đến mỏi rã – xem thẻ "Cách chọn mức tạ". Xuống chậm 2–3″, lên dứt khoát, thở ra khi đẩy / kéo.','Làm A1 xong sang ngay A2 (không nghỉ), rồi nghỉ 90″ = 1 hiệp; đủ số hiệp mới sang cặp B (nghỉ 90″), cặp C (nghỉ 60″). Mức tạ: hiệp cuối còn làm thêm được 2 lần (RPE 8) – xem thẻ "Cách chọn mức tạ". Xuống chậm 2–3″, lên dứt khoát, thở ra khi đẩy / kéo.','Làm A1 xong sang ngay A2 (không nghỉ), rồi nghỉ 90″–2′ = 1 hiệp; đủ số hiệp mới sang cặp B (nghỉ 90″–2′), cặp C (nghỉ 60″). Mức tạ: hiệp cuối còn làm thêm được 2 lần (RPE 8) – xem thẻ "Cách chọn mức tạ". Xuống chậm 2–3″, lên dứt khoát, thở ra khi đẩy / kéo.','Làm A1 xong sang ngay A2 (không nghỉ), rồi nghỉ 2′ = 1 hiệp; đủ số hiệp mới sang cặp B (nghỉ 2′), cặp C (nghỉ 60″). Mức tạ: hiệp cuối còn làm thêm được 2 lần (RPE 8) – xem thẻ "Cách chọn mức tạ". Xuống chậm 2–3″, lên dứt khoát, thở ra khi đẩy / kéo.'], r:[
+     {x:'squat', n:['A1 · Squat tay không (xuống 3″)','A1 · Goblet squat: ôm 1 tạ đơn / tạ ấm 8–12 kg trước ngực','A1 · Goblet squat 1 tạ 12–16 kg','A1 · Goblet squat 1 tạ 16–20 kg (dừng 1″ ở đáy)'], d:['3 × 12 · xong sang ngay A2','3 × 12 · xong sang ngay A2','4 × 10 · xong sang ngay A2','4 × 8 · xong sang ngay A2']},
+     {x:'pushup', n:['A2 · Chống đẩy chuẩn (xuống 2″) – không đủ số thì kê tay lên ghế','A2 · Chống đẩy chân kê ghế','A2 · Chống đẩy đeo balo 5–8 kg (cho tạ đĩa vào balo)','A2 · Chống đẩy archer (dồn 1 tay)'], d:['3 × 10 · nghỉ 90″','3 × 10 · nghỉ 90″','4 × 10 · nghỉ 90″–2′','4 × 6/bên · nghỉ 2′']},
+     {x:'row', n:['B1 · Kéo tạ đơn 1 tay 8–10 kg','B1 · Kéo tạ đơn 1 tay 10–12 kg','B1 · Kéo tạ đơn 1 tay 14–16 kg','B1 · Kéo tạ đơn 1 tay 16–20 kg'], d:['3 × 10/tay · xong sang ngay B2','3 × 12/tay · xong sang ngay B2','4 × 10/tay · xong sang ngay B2','4 × 8/tay · xong sang ngay B2']},
+     {x:'lunge', n:['B2 · Lunge lùi (tay không)','B2 · Lunge lùi (tay không)','B2 · Lunge lùi cầm 2 tạ đơn 6–8 kg/tay','B2 · Bulgarian split squat (chân sau gác ghế), 2 tạ 6–8 kg/tay – tuần đầu tay không'], d:['3 × 8/chân · nghỉ 90″','3 × 10/chân · nghỉ 90″','4 × 10/chân · nghỉ 90″–2′','4 × 8/chân · nghỉ 2′']},
+     {x:'rdl', n:['C1 · RDL 2 tạ đơn 6–8 kg/tay','C1 · RDL 2 tạ đơn 8–10 kg/tay','C1 · RDL 1 chân, 1 tạ 8–10 kg ở tay đối diện (tay kia vịn tường)','C1 · RDL 1 chân, 1 tạ 12–14 kg ở tay đối diện'], d:['3 × 10 · xong sang ngay C2','3 × 12 · xong sang ngay C2','3 × 10/chân · xong sang ngay C2','4 × 8/chân · xong sang ngay C2']},
+     {x:'sideplank', n:'C2 · Plank nghiêng', d:['3 × 20″/bên · nghỉ 60″','3 × 35″/bên · nghỉ 60″','3 × 45″/bên · nghỉ 60″','3 × 45″/bên + 10 lần nâng hông · nghỉ 60″']}]},
+   {t:'40:00–50:00', h:'Kickboxing nhẹ trên bao – ôn đòn Thứ 2', note:['3 hiệp × 2′ · nghỉ 1′ · 50% lực','3 hiệp × 2′30″ · nghỉ 1′ · 50–60% lực','3 hiệp × 2′30″ · nghỉ 45″ · 60% lực','3 hiệp × 2′30″ · nghỉ 45″ · 60–70% lực'], r:[
+     {x:'bag', n:['Ôn trên bao: 1 / 1-2 / 1-2-3 / teep','Ôn trên bao: 1-2-5-2 / 1-2 → low kick / gối','Ôn trên bao: slip → 2-3-2 / 1-2-3 → low kick','Ôn trên bao: combo 4–6 đòn + xoay góc'], d:['3 hiệp × 2′ · nghỉ 1′','3 hiệp × 2′30″ · nghỉ 1′','3 hiệp × 2′30″ · nghỉ 45″','3 hiệp × 2′30″ · nghỉ 45″'], t:'Vừa tập tạ xong nên đánh nhẹ, ưu tiên ĐÚNG kỹ thuật: tay về cằm, xoay hông, đánh xong là di chuyển. Đây là lúc ôn lại đòn mới học ở Thứ 2 – nhịp tim vừa phải, thay cho 10′ đi dốc.'}]},
+   {t:'50:00–55:00', h:'Linh hoạt toàn thân (animal flow)', note:'Animal flow: chuyển động chậm, có kiểm soát, thở đều. Làm liền các bài = 1 vòng, làm 2 vòng; giữa 2 vòng nghỉ 30″. Sai tư thế hoặc cổ tay đau thì dừng bài đó.', r:[
+     {x:'beast', d:['2 × 20″','2 × 30″','2 × 30″','2 × 40″']},
+     {x:'ape', d:['2 × 3/bên','2 × 4/bên','2 × 5/bên','2 × 5/bên']},
+     {x:'crab', d:['2 × 4/bên','2 × 5/bên','2 × 5/bên','2 × 6/bên']},
+     {x:'kickthrough', d:[null,'2 × 4/bên','2 × 5/bên','2 × 6/bên']}]},
+   {t:'55:00–60:00', h:'Giãn cơ', r:[{x:'stretch', d:'5′'}]}
+  ]},
+ {s:'T4', d:'Thứ Tư', time:'05:00 – 06:00', title:'Cardio Zone 2 + Shadowboxing + Linh hoạt', dur:'60′', int:'Nhẹ – vừa', tag:'cd', tagn:'Cardio',
+  extra:'Có thể tập bụng đói (chỉ nước / cà phê đen) · Chống đẩy tại công ty, tay không: 2 hiệp (11:30 & 15:00), biến thể theo giai đoạn',
+  b:[
+   {t:'00:00–45:00', h:'Đi bộ dốc + shadowboxing – Zone 2', note:'2′ đầu đi thật chậm cho người ấm dần. Sau phần đi dốc chính, xuống máy đánh shadow chậm 2 hiệp rồi mới hạ nhiệt. Lúc 5h trời còn tối – không đạp xe ngoài đường vào ngày thường; đạp xe để dành cho Chủ nhật (từ tháng 3).', r:[
+     {x:'walk', n:'Khởi động', d:'5′ · dốc 5 · 4.0 km/h'},
+     {x:'walk', n:'Phần chính', d:['27′ · dốc 12–15 · 3.8–4.2 km/h','27′ · dốc 15 · 4.0–4.3 km/h','27′ · dốc 15–18 · 4.2–4.5 km/h','27′ · dốc 18–20 · 4.3–4.5 km/h'], t:'Nhịp tim 110–128 (60–70% HRmax). Nhịp tim dưới 115 → tăng 1 nấc dốc hoặc +0.1 km/h.'},
+     {x:'shadow', n:'Shadowboxing chậm – soi kỹ thuật (Zone 2)', d:'2 hiệp × 3′ · nghỉ 1′', t:'Đánh 50% tốc độ trước gương, di chuyển liên tục, nhịp tim giữ 110–128. Mỗi hiệp chọn 1 lỗi đang sửa trong tuần (tay về cằm, xoay gót, cằm cúi…) để soi kỹ.'},
+     {x:'walk', n:'Hạ nhiệt', d:'5′ · dốc 0–3 · 3.5 km/h'}]},
+   {t:'45:00–60:00', h:'Linh hoạt (mobility)', note:'Giúp đá cao hơn, xoay hông tốt hơn, ít chấn thương. Làm liền các bài; giữa các hiệp chỉ nghỉ 15–20″ (đủ đổi bên).', r:[
+     {x:'stretch', n:'World’s greatest stretch', d:'2 × 5/bên · nghỉ 15–20″'},
+     {x:'beast', n:'Bò gấu tiến – lùi (bear crawl)', d:'2 × 30″ · nghỉ 15–20″'},
+     {x:'lunge', n:'Giãn cơ gập hông (quỳ 1 gối, đẩy hông tới)', d:'2 × 40″/bên · nghỉ 15–20″'},
+     {x:'squat', n:'Ngồi xổm sâu giữ (deep squat hold)', d:'3 × 30″ · nghỉ 15–20″', t:'Bám vào khung cửa nếu cần, gót chạm sàn.'},
+     {x:'hip9090', d:'2 × 8 lần đổi · nghỉ 15–20″'},
+     {x:'legswing', n:'Đung đưa chân trước – sau & sang ngang (vịn tường)', d:'2 × 10/chân mỗi hướng · nghỉ 15–20″'}]}
+  ]},
+ {s:'T5', d:'Thứ Năm', time:'05:00 – 06:00', title:'Kickboxing thể lực trên bao', dur:'60′', int:'Cao', tag:'kb', tagn:'Kickboxing',
+  extra:'Tại phòng gym · Dậy 04:50, trước tập: ½ quả chuối + 300 ml nước · Không chống đẩy thêm trong ngày (đã đấm bao)',
+  b:[
+   {t:'00:00–10:00', h:'Khởi động', r:[
+     {x:'rope', d:'3′'},{x:'mob', d:'2′'},{x:'legswing', d:'1 × 10/chân mỗi hướng'},{x:'shadow', d:'2′ nhẹ'},{x:'highknees', d:'2 × 20″ · nghỉ 20″'}]},
+   {t:'10:00–40:00', h:'Hiệp kickboxing thể lực trên bao',
+    note:['6 hiệp × 2′ · nghỉ 1′','6 hiệp × 2′30″ · nghỉ 1′','6 hiệp × 3′ · nghỉ 1′','7 hiệp × 3′ · nghỉ 45″'], r:[
+     {x:'shadow', n:'Hiệp 1: shadowboxing trên sàn', d:'60–70% lực', t:'Di chuyển rộng, ôn combo đã học ở Thứ Hai.'},
+     {x:'bag', n:'Các hiệp còn lại trên bao – nửa đầu hiệp: combo tay', d:['1-2 / 1-2-3','1-2-3-2 / 1-2-5-2','Combo 4 đòn + xoay góc','Combo 4–6 đòn + phòng thủ sau mỗi combo'], t:'Sau mỗi combo: lùi ra, xoay góc hoặc giơ tay che – không đứng sát bao đánh liên tục.'},
+     {x:'bagkick', n:'Tiếp theo: combo có đòn chân vào bao', d:['1-2 → teep vào bao','1-2 → low kick','1-2-3 → body kick','Combo 4–6 đòn kết thúc bằng đá'], t:'Đá bằng ống quyển, xong về ngay thủ thế. 2–3 tuần đầu đá 50% lực.'},
+     {x:'bag', n:'20″ cuối mỗi hiệp: bùng nổ', d:'1-2 liên tục vào bao, tốc độ tối đa'},
+     {x:'stand', n:'Thời gian nghỉ giữa hiệp', d:'Đi lại, thở sâu, 2–3 ngụm nước'}]},
+   {t:'40:00–50:00', h:'Finisher thể lực', note:['3 vòng · làm liền 3 bài = 1 vòng, nghỉ 60″ giữa các vòng','3 vòng · làm liền 3 bài, nghỉ 60″ giữa các vòng','4 vòng · làm liền 3 bài, nghỉ 45″ giữa các vòng','4 vòng · làm liền 3 bài, nghỉ 30″ giữa các vòng'], r:[
+     {x:'burpee', n:['Burpee không bật nhảy','Burpee','Burpee','Burpee + chống đẩy'], d:['8 · sang ngay bài sau','10 · sang ngay bài sau','10 · sang ngay bài sau','12 · sang ngay bài sau']},
+     {x:'mtclimber', d:['20 (đếm mỗi chân) · sang ngay bài sau','30 · sang ngay bài sau','30 · sang ngay bài sau','40 · sang ngay bài sau']},
+     {x:'bagknee', n:'Gối vào bao (ôm bao, luân phiên)', d:['20 · nghỉ 60″ rồi vòng mới','30 · nghỉ 60″ rồi vòng mới','30 · nghỉ 45″ rồi vòng mới','40 · nghỉ 30″ rồi vòng mới']}]},
+   {t:'50:00–55:00', h:'Core xoay (sức mạnh cú đấm)', note:'Luân phiên plank chạm vai ↔ bird-dog, nghỉ 30″ sau mỗi cặp.', r:[
+     {x:'plank', n:'Plank chạm vai', d:['2 × 16 · sang ngay bird-dog','3 × 20 · sang ngay bird-dog','3 × 24 · sang ngay bird-dog','3 × 30 · sang ngay bird-dog'], t:'Hông không lắc khi chạm vai.'},
+     {x:'birddog', d:['2 × 8/bên · nghỉ 30″','3 × 10/bên · nghỉ 30″','3 × 10/bên (giữ 2″) · nghỉ 30″','3 × 12/bên · nghỉ 30″']}]},
+   {t:'55:00–60:00', h:'Giãn cơ', r:[{x:'stretch', d:'5′'}]}
+  ]},
+ {s:'T6', d:'Thứ Sáu', time:'05:00 – 06:00', title:'Sức mạnh B + Leo cầu thang', dur:'60′', int:'Vừa – cao', tag:'st', tagn:'Sức mạnh',
+  extra:'Dậy 04:50, trước tập: 1 lát bánh mì hoặc ½ quả chuối + nước · Không chống đẩy thêm trong ngày (đã có trong buổi tập).',
+  b:[
+   {t:'00:00–08:00', h:'Khởi động', r:[
+     {x:'mob', d:'2′'},{x:'rope', d:'2′ nhẹ'},{x:'glutebridge', d:'1 × 15'},{x:'birddog', d:'1 × 6/bên'}]},
+   {t:'08:00–35:00', h:'Sức mạnh B (superset)', note:['Như Thứ Ba: A1 → A2 liền nhau rồi nghỉ 90″; cặp B nghỉ 90″; cặp C (core) nghỉ 45″. GĐ1: mỗi hiệp dừng khi còn làm thêm được 3 lần (RPE 7).','Như Thứ Ba: A1 → A2 liền nhau rồi nghỉ 90″; cặp B nghỉ 90″; cặp C (core) nghỉ 45″. Mức tạ: hiệp cuối còn làm thêm được 2 lần (RPE 8).','Như Thứ Ba: A1 → A2 liền nhau rồi nghỉ 90″–2′; cặp B nghỉ 90″–2′; cặp C (core) nghỉ 45″. Mức tạ: hiệp cuối còn làm thêm được 2 lần (RPE 8).','Như Thứ Ba: A1 → A2 liền nhau rồi nghỉ 2′; cặp B nghỉ 2′; cặp C (core) nghỉ 45″. Mức tạ: hiệp cuối còn làm thêm được 2 lần (RPE 8).'], r:[
+     {x:'stairs', n:['A1 · Step-up lên bục nhựa (aerobic step) 15–20 cm','A1 · Step-up bục 20–25 cm (thêm chân kê), 2 tạ đơn 6–8 kg/tay','A1 · Step-up bục ~30 cm, 2 tạ đơn 10 kg/tay','A1 · Step-up bục ~30 cm + nâng gối (knee drive), tay không hoặc 2 tạ 5–6 kg/tay'], d:['3 × 10/chân · xong sang ngay A2','3 × 12/chân · xong sang ngay A2','4 × 10/chân · xong sang ngay A2','4 × 10/chân · xong sang ngay A2'], t:['Bục thấp hơn bậc thang vẫn được: hạ người xuống chậm 3″ để bù độ khó. Đặt cả bàn chân lên bục, đẩy bằng gót chân trên – chân dưới không nhún bật. Bục đặt trên sàn chống trượt, chân kê phải khớp chắc.','Thêm 1 nấc chân kê cho bục cao hơn. Hạ chậm 3″, gối không đổ vào trong.','Bục cao ~30 cm: đùi gần song song sàn khi đặt chân lên. Thấy khó giữ thăng bằng thì bỏ tạ 1 tay, tay đó vịn tường.','Lên bục xong kéo gối chân sau lên ngang hông như đòn gối, giữ 1″ rồi mới hạ xuống.']},
+     {x:'pushup', n:['A2 · Chống đẩy hẹp tay','A2 · Chống đẩy hẹp tay','A2 · Chống đẩy kim cương','A2 · Chống đẩy bật tay (explosive)'], d:['3 × 10 · nghỉ 90″','3 × 12 · nghỉ 90″','4 × 12 · nghỉ 90″–2′','4 × 10 · nghỉ 2′']},
+     {x:'glutebridge', n:['B1 · Cầu mông 2 chân (giữ 2″)','B1 · Cầu mông 1 chân','B1 · Hip thrust (vai trên ghế, 1 tạ đơn 12–16 kg đặt ngang hông, lót khăn)','B1 · Hip thrust 1 chân (tay không; dễ thì đặt tạ 8–10 kg trên hông)'], d:['3 × 15 · xong sang ngay B2','3 × 10/chân · xong sang ngay B2','4 × 12 · xong sang ngay B2','4 × 10/chân · xong sang ngay B2']},
+     {x:'row', n:['B2 · Kéo 2 tạ đơn gập người, 6–8 kg/tay','B2 · Kéo 2 tạ đơn gập người, 8–10 kg/tay','B2 · Kéo 2 tạ đơn 10–12 kg/tay, hạ chậm 3″','B2 · Kéo 2 tạ đơn 12–14 kg/tay'], d:['3 × 10 · nghỉ 90″','3 × 12 · nghỉ 90″','4 × 10 · nghỉ 90″–2′','4 × 8 · nghỉ 2′']},
+     {x:'deadbug', n:'C1 · Dead bug', d:['3 × 8/bên · xong sang ngay C2','3 × 10/bên · xong sang ngay C2','3 × 12/bên · xong sang ngay C2','3 × 12/bên · xong sang ngay C2']},
+     {x:'mtclimber', n:'C2 · Leo núi chậm (siết bụng)', d:['3 × 16 · nghỉ 45″','3 × 20 · nghỉ 45″','3 × 30 · nghỉ 45″','3 × 30 · nghỉ 45″']}]},
+   {t:'35:00–50:00', h:'Leo cầu thang (hoặc máy chạy dốc 20)', r:[
+     {x:'stairs', n:['Lên – xuống cầu thang gym (1 vòng ≈ 20 bậc ≈ 1 tầng)','Lên – xuống cầu thang gym','Lên nhanh – xuống chậm','Lên nhanh, bước 2 bậc/lần – xuống chậm'], d:['2 hiệp × 10 vòng · nghỉ 2′','3 hiệp × 6 vòng · nghỉ 2′','3 hiệp × 8 vòng · nghỉ 90″','4 hiệp × 6 vòng · nghỉ 60–90″'], t:['Lên đều nhịp, đặt cả bàn chân, đẩy bằng gót, không vịn tay. Xuống chậm là lúc hồi sức – vịn nhẹ lan can, gối không đổ vào trong. 10 vòng ≈ 6–7′.','Nhịp lên nhanh hơn GĐ1 một chút. Xuống chậm, vịn nhẹ lan can.','Lên nhanh nhất có thể mà vẫn đặt chắc chân (RPE 8), xuống chậm để thở lại. 8 vòng ≈ 4–5′.','Bước 2 bậc một lần khi lên: đùi, mông làm việc nhiều hơn, giống bật lực khi đá. Xuống chậm từng bậc.']},
+     {x:'walk', n:'Thay thế: máy chạy dốc biến tốc', d:['6 × (1′ dốc 20 · 4.5 / 1′ dốc 8 · 3.5)','7 × (1′ / 1′)','6 × (1′30″ / 1′)','6 × (1′30″ / 1′)']}]},
+   {t:'50:00–55:00', h:'Linh hoạt toàn thân (animal flow)', note:'Animal flow: chuyển động chậm, có kiểm soát, thở đều. Làm liền các bài = 1 vòng, làm 2 vòng; giữa 2 vòng nghỉ 30″. Sai tư thế hoặc cổ tay đau thì dừng bài đó.', r:[
+     {x:'beast', d:['2 × 20″','2 × 30″','2 × 30″','2 × 40″']},
+     {x:'cossack', d:['2 × 3/bên','2 × 4/bên','2 × 5/bên','2 × 6/bên']},
+     {x:'ape', d:['2 × 3/bên','2 × 4/bên','2 × 5/bên','2 × 5/bên']},
+     {x:'kickthrough', d:[null,'2 × 4/bên','2 × 5/bên','2 × 6/bên']}]},
+   {t:'55:00–60:00', h:'Giãn cơ', r:[{x:'stretch', d:'5′'}]}
+  ]},
+ {s:'T7', d:'Thứ Bảy', time:'05:30 – 06:45', title:'Kickboxing: phòng thủ, tự vệ + HIIT', dur:'75′', int:'Cao', tag:'kb', tagn:'Kickboxing',
+  extra:'Tại phòng gym · Dậy 05:10, trước tập: 1 quả chuối nhỏ hoặc 1 lát bánh mì + nước · Không chống đẩy thêm trong ngày (đã đấm bao)',
+  b:[
+   {t:'00:00–15:00', h:'Khởi động kỹ (sáng sớm, cơ thể còn cứng)', r:[{x:'walk', n:'Đi bộ chậm trên máy', d:'3′ · dốc 3–5 · 3.5–4.0 km/h'},{x:'mob', d:'2′'},{x:'beast', n:'Animal flow: bò gấu → khỉ ngang (lateral ape)', d:'2′', t:'Bò gấu tiến – lùi 20″, rồi khỉ ngang 3 lần mỗi bên; lặp lại. Chậm, nhẹ nhàng – mục đích là mở hông, cổ tay, vai.'},{x:'legswing', d:'1 × 10/chân mỗi hướng'},{x:'rope', d:'3′'},{x:'shadow', d:'2′'},{x:'foot', d:'2′'}]},
+   {t:'15:00–40:00', h:'Phòng thủ & phản đòn', note:['Bài tính theo hiệp: hiệp 2′, nghỉ 1′. Bài tính số lần (né, check, teep): nghỉ 30″ giữa các hiệp.','Bài tính theo hiệp: hiệp 2′, nghỉ 1′. Bài tính số lần (check, teep): nghỉ 30″ giữa các hiệp.','Bài tính theo hiệp: hiệp 3′, nghỉ 45″. Bài tính số lần (check, teep): nghỉ 30″ giữa các hiệp.','Bài tính theo hiệp: hiệp 3′, nghỉ 45″. Bài tính số lần (check, teep): nghỉ 30″ giữa các hiệp.'], r:[
+     {x:'stance', n:'Che chắn (high guard / cover)', d:['3 hiệp · hiệp 2′, nghỉ 1′','2 hiệp · hiệp 2′, nghỉ 1′','1 hiệp · hiệp 3′, nghỉ 45″','1 hiệp · hiệp 3′, nghỉ 45″'], t:'Hai găng áp thái dương, khuỷu che sườn, cằm cúi. Tưởng tượng đòn tới, giữ chắc, thở đều.'},
+     {x:'slip', d:['3 × 1′ né trái – phải chậm · nghỉ 30″','3 × 1′30″ né bao lắc → phản 2 · nghỉ 30″','3 hiệp: né & luồn bao lắc (slip – roll) → 3-2 · hiệp 3′, nghỉ 45″','3 hiệp: né – luồn bao lắc – phản combo tự do · hiệp 3′, nghỉ 45″'], t:['Đứng trước gương, né chậm cho đúng tư thế.','Đẩy nhẹ bao cho đung đưa, né khi bao lắc về phía mình rồi phản đòn vào bao. Mắt luôn nhìn bao.','Đẩy bao cho đung đưa, né / luồn khi bao lắc về rồi phản đòn. Mắt luôn nhìn bao.','Đẩy bao mạnh hơn, phản xạ nhanh hơn. Mắt luôn nhìn bao.']},
+     {x:'check', d:['3 × 10/bên · nghỉ 30″','3 × 12/bên → phản 2 · nghỉ 30″','4 × 12 → 1-2-low kick · nghỉ 30″','4 × 12 → combo 4 đòn · nghỉ 30″']},
+     {x:'bag', n:'Phản xạ theo tín hiệu: app/video hô số combo ngẫu nhiên → đánh ngay vào bao', d:[null,'2 hiệp × 2′ · nghỉ 1′','2 hiệp × 3′ · nghỉ 45″','3 hiệp × 3′ · nghỉ 45″'], t:'Dùng app hẹn giờ boxing có chế độ hô combo ngẫu nhiên, hoặc video "boxing combo callouts" trên YouTube. Nghe số là đánh ngay – luyện phản ứng thay cho người cầm đích.'},
+     {x:'teep', n:'Teep giữ khoảng cách', d:['3 × 10/chân · nghỉ 30″','3 × 12/chân · nghỉ 30″','3 × 12 → 1-2 · nghỉ 30″','3 × 12 → 1-2-3 → kick · nghỉ 30″']}]},
+   {t:'40:00–55:00', h:'Tự vệ thực tế (tập một mình)', note:'Tự vệ = tránh – thoát – chỉ đánh khi bị dồn. Mục tiêu là tạo khoảng trống để THOÁT. Nghỉ 30–45″ giữa các hiệp; chuỗi thoát hiểm: đi bộ về chỗ cũ là nghỉ.', r:[
+     {x:'fence', d:'3 × 1′ · nghỉ 30–45″'},
+     {x:'bag', n:'Chuỗi thoát hiểm trên bao: fence → đẩy bao → 1-2 → lùi chéo → chạy 5 m', d:['5 lần · đi bộ về chỗ cũ là nghỉ','8 lần · đi bộ về chỗ cũ là nghỉ','10 lần · đi bộ về chỗ cũ là nghỉ','10 lần (tốc độ thật) · đi bộ về chỗ cũ là nghỉ']},
+     {x:'bagknee', n:'Cự ly gần: ôm bao → gối → đẩy bao ra, thoát', d:['3 × 10 · nghỉ 30–45″','3 × 12 · nghỉ 30–45″','4 × 12 · nghỉ 30–45″','4 × 15 · nghỉ 30–45″']},
+     {x:'hook', n:'Cùi chỏ ngang vào bao (khi quá sát để đấm)', d:[null,'3 × 10/bên · nghỉ 30–45″','3 × 12/bên · nghỉ 30–45″','3 × 12/bên · nghỉ 30–45″'], t:'Như hook nhưng gập tay hết cỡ, chạm bằng đầu cùi chỏ.'}]},
+   {t:'55:00–67:00', h:'HIIT', note:'Hiệp nhanh nhịp tim lên 155+. Uống nước đủ (quan trọng với axit uric).', r:[
+     {x:'highknees', n:['Nâng cao gối ↔ đấm bao tốc độ (luân phiên mỗi hiệp)','Nâng cao gối ↔ đấm bao tốc độ','Tabata: đấm bao 1-2 liên tục ↔ burpee','Tabata: đấm bao / gối vào bao / burpee'], d:['6 × (30″ nhanh / 30″ nghỉ)','8 × (30″ / 30″)','2 bộ × 8 × (20″ / 10″) · nghỉ 2′ giữa bộ','3 bộ × 8 × (20″ / 10″) · nghỉ 2′']}]},
+   {t:'67:00–75:00', h:'Hạ nhiệt & giãn cơ', r:[{x:'walkf', n:'Đi bộ nhẹ', d:'3′'},{x:'stretch', d:'5′'}]}
+  ]},
+ {s:'CN', d:'Chủ nhật', time:'06:00 – 07:00', title:'Phục hồi chủ động', dur:'60′', int:'Nhẹ', tag:'rc', tagn:'Phục hồi',
+  extra:'Ngủ bù: dậy 05:40 · Có thể tập bụng đói · Từ tháng 3 đạp xe có thể kéo đến 07:30 · Đo vòng bụng mỗi sáng Chủ nhật; đo đủ 6 vòng + chụp ảnh mỗi 4 tuần · Chống đẩy 2 hiệp ở nhà, biến thể theo giai đoạn (mục 7)',
+  b:[
+   {t:'00:00–45:00', h:'Đi bộ nhẹ / đạp xe (Zone 1–2)', r:[
+     {x:['walk','walk','walkf','walkf'], n:['Đi bộ dốc nhẹ trên máy (mùa đông)','Đi bộ dốc nhẹ trên máy (mùa đông)','Đi bộ nhanh ngoài trời (khi trời đã sáng)','Đi bộ nhanh ngoài trời'], d:['40′ · dốc 5–8 · 4.0 km/h','45′ · dốc 5–8 · 4.0 km/h','45–60′','60′'], t:['6h sáng mùa đông trời còn tối và rét – tập trong nhà, vừa đi vừa nghe podcast. Ban ngày nếu rảnh, đi bộ cùng gia đình là điểm cộng.','6h sáng mùa đông trời còn tối và rét – tập trong nhà. Ban ngày nếu rảnh, đi bộ cùng gia đình là điểm cộng.','Từ tháng 3 trời sáng sớm hơn. Trời còn tối thì dùng máy chạy.','Đi cùng gia đình càng tốt.']},
+     {x:'bike', n:'Thay thế từ tháng 3: đạp xe sáng sớm (khi trời đã sáng)', d:[null,null,'60–75′ · 16–20 km/h (Zone 2)','60–90′ · 18–20 km/h (Zone 2)'], t:'Có thể kéo đến 07:30. Đội mũ bảo hiểm, bật đèn xe, mặc áo phản quang.'}]},
+   {t:'45:00–60:00', h:'Giãn cơ sâu', r:[{x:'stretch', n:'Giãn cơ toàn thân', d:'15′', t:'Mỗi tư thế 45–60″: bắp chân, đùi sau, đùi trước, gập hông, mông, lưng, ngực – vai.'}]},
+   {t:'Trong ngày', h:'Chuẩn bị cho tuần mới', r:[
+     {x:'stand', n:'Chuẩn bị đồ ăn (meal prep)', d:'30′', t:'Luộc sẵn trứng, sơ chế rau, ướp ức gà/cá cho 2–3 ngày, rửa sẵn ổi.'},
+     {x:'stand', n:'Xem lại nhật ký, đặt mục tiêu tuần', d:'5′'}]}
+  ]}
+];
+
+/* ======================= TIỆN ÍCH ======================= */
+const pick = (v, ph) => Array.isArray(v) ? v[ph] : v;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const fmt = d => String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0');
+const fmtY = d => fmt(d) + '/' + d.getFullYear();
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+const vids = E => E && E.vi ? `<a href="${yt(E.vi)}" target="_blank" rel="noopener">▶ Video VI</a><a href="${yt(E.en)}" target="_blank" rel="noopener">▶ EN</a>` : '';
+const phaseOfWeek = w => w <= 3 ? 0 : w <= 8 ? 1 : w <= 16 ? 2 : 3;
+
+function fig(key){
+  const P = POSES[key] || POSES.stand, act = P.act || [];
+  const L = (a,b,c) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="${c}"/>`;
+  const limb = (name, root, base) => { const [j1,j2] = P[name]; const c = act.includes(name) ? 'ac' : base; return L(root,j1,c) + L(j1,j2,c); };
+  let s = '<svg viewBox="0 0 120 142" class="fig" aria-hidden="true">';
+  if (!P.ng) s += '<line x1="4" y1="132" x2="116" y2="132" class="gr"/>';
+  s += P.x || '';
+  s += limb('l2', P.p, 'bk') + limb('a2', P.n, 'bk');
+  s += L(P.n, P.p, 'fr');
+  s += limb('l1', P.p, 'fr') + limb('a1', P.n, 'fr');
+  s += `<circle cx="${P.h[0]}" cy="${P.h[1]}" r="9" class="hd"/>`;
+  if (P.g) s += `<circle cx="${P.a2[1][0]}" cy="${P.a2[1][1]}" r="5" class="gl" opacity=".75"/><circle cx="${P.a1[1][0]}" cy="${P.a1[1][1]}" r="5" class="gl"/>`;
+  return s + '</svg>';
+}
+
+/* ======================= TRẠNG THÁI ======================= */
+const now = new Date(); now.setHours(0,0,0,0);
+const dayDiff = Math.floor((now - START) / 86400000);
+const curWeek = dayDiff < 0 ? 0 : Math.floor(dayDiff / 7) + 1;
+const todayIdx = (now.getDay() + 6) % 7; // 0 = Thứ Hai
+const state = { ph: curWeek >= 1 && curWeek <= 26 ? phaseOfWeek(curWeek) : 0 };
+
+/* ======================= RENDER ======================= */
+function renderToday(){
+  const el = document.getElementById('todayBox');
+  if (curWeek < 1) { el.innerHTML = 'Chương trình bắt đầu vào <b>Thứ Hai 21/12/2026</b>. Hôm trước: mua sắm dụng cụ, cân đo, chụp ảnh xuất phát.'; return; }
+  if (curWeek > 26) { el.innerHTML = 'Đã hoàn thành 26 tuần (kết thúc 20/06/2027). Làm bài kiểm tra tổng kết và lập kế hoạch giai đoạn tiếp theo.'; return; }
+  const D = DAYS[todayIdx];
+  let tag = DELOAD.includes(curWeek) ? ' · <b>tuần giảm tải</b>' : '';
+  if (TESTW.includes(curWeek)) tag += ' · <b>tuần kiểm tra</b>';
+  el.innerHTML = `Hôm nay: <b>Tuần ${curWeek}/26</b> · Giai đoạn ${state.ph+1} – ${PH[phaseOfWeek(curWeek)].name}${tag}<br>Buổi tập: <b>${D.d} · ${D.time} · ${D.title}</b> → <a href="#day-${D.s}" style="color:#ffc078">xem giáo án</a>`;
+}
+
+function renderPhases(){
+  document.getElementById('phaseCards').innerHTML = PH.map((P,i) => `
+    <div class="card phase ${i===state.ph?'on':''}">
+      <h3>GĐ ${i+1} · ${P.name}</h3>
+      <div class="dates">Tuần ${P.w[0]}–${P.w[1]} · ${P.from} → ${P.to}</div>
+      <p><b>Mục tiêu:</b> ${P.goal}</p>
+      <p><b>Trọng tâm:</b> ${P.focus}</p>
+      <p class="small muted">Năng lượng: ${P.kcal}</p>
+    </div>`).join('');
+  document.querySelectorAll('.phsel button').forEach(b => b.classList.toggle('on', +b.dataset.ph === state.ph));
+  const lbl = `(đang xem: Giai đoạn ${state.ph+1} – ${PH[state.ph].name}, tuần ${PH[state.ph].w[0]}–${PH[state.ph].w[1]})`;
+  document.getElementById('phLabel1').textContent = lbl;
+  document.getElementById('phLabel2').textContent = lbl;
+}
+
+function renderWeek(){
+  let h = '<tr><th>Thứ</th><th>Giờ</th><th>Nội dung</th><th>Loại</th><th>Thời lượng</th><th>Cường độ</th><th>Ghi chú</th></tr>';
+  DAYS.forEach((D,i) => {
+    h += `<tr${i===todayIdx && curWeek>=1 && curWeek<=26 ? ' style="background:#fff4e6"' : ''}><td><b>${D.d}</b></td><td>${D.time}</td><td><a href="#day-${D.s}">${D.title}</a></td><td><span class="tag ${D.tag}">${D.tagn}</span></td><td>${D.dur}</td><td>${D.int}</td><td class="small">${D.extra}</td></tr>`;
+  });
+  document.getElementById('weekTable').innerHTML = h;
+}
+
+function renderSessions(){
+  const ph = state.ph;
+  document.getElementById('dayNav').innerHTML = DAYS.map((D,i) => `<a href="#day-${D.s}" class="${i===todayIdx?'today-d':''}">${D.d}</a>`).join('');
+  document.getElementById('sessions').innerHTML = DAYS.map((D,i) => {
+    const blocks = D.b.map(B => {
+      const rows = B.r.map(R => {
+        const d = pick(R.d, ph); if (d == null) return '';
+        const E = EX[pick(R.x, ph)] || EX.stand;
+        const name = pick(R.n, ph) || E.n;
+        const tip = pick(R.t, ph) || E.c || '';
+        return `<div class="row"><div class="thumb">${fig(E.f)}</div><div><div class="rname">${name}</div><div class="rtip">${tip}</div></div><div class="rdose">${d}</div><div class="rvid">${vids(E)}</div></div>`;
+      }).join('');
+      const note = pick(B.note, ph);
+      return `<div class="block"><div class="btime">${B.t}</div><div class="bbody"><h4>${B.h}</h4>${note ? `<p class="bnote">${note}</p>` : ''}${rows}</div></div>`;
+    }).join('');
+    return `<article class="day ${i===todayIdx?'today-d':''}" id="day-${D.s}">
+      <div class="dayhead"><h3>${D.d} · ${D.title}</h3><span class="tag ${D.tag}">${D.tagn}</span><span class="meta">${D.time} · ${D.dur} · cường độ ${D.int}</span><span class="extra">${D.extra}</span></div>
+      ${blocks}</article>`;
+  }).join('');
+}
+
+function renderLib(){
+  const card = (k,E) => `<div class="lcard"><div class="lf">${fig(E.f)}</div><h4>${E.n}</h4><p>${E.c}</p>${E.e ? `<p class="err">✗ Lỗi hay gặp: ${E.e}</p>` : ''}<div class="vids">${vids(E)}</div></div>`;
+  const kb = [], fit = [];
+  Object.entries(EX).forEach(([k,E]) => { if (E.g === 'kb') kb.push(card(k,E)); else if (E.g === 'fit') fit.push(card(k,E)); });
+  document.getElementById('libKB').innerHTML = kb.join('');
+  document.getElementById('libFit').innerHTML = fit.join('');
+}
+
+/* ---- Theo dõi buổi tập ---- */
+function renderTracker(){
+  const st = JSON.parse(localStorage.getItem('ga_done') || '{}');
+  let h = '<tr><th>Tuần</th><th>Ngày</th>' + DAYS.map(D => `<th>${D.s}</th>`).join('') + '<th>GĐ</th></tr>';
+  for (let w = 1; w <= 26; w++){
+    const s = addDays(START, (w-1)*7), e = addDays(s, 6);
+    let tg = '';
+    if (DELOAD.includes(w)) tg += ' <span class="tg dl">giảm tải</span>';
+    if (TESTW.includes(w)) tg += ' <span class="tg ts">kiểm tra</span>';
+    if (w === 7) tg += ' <span class="tg ev">Tết</span>';
+    h += `<tr class="${w===curWeek?'cur':''}"><td>${w}${tg}</td><td>${fmt(s)} – ${fmt(e)}</td>`;
+    for (let d = 0; d < 7; d++){ const k = w + '-' + d; h += `<td><input type="checkbox" data-k="${k}" ${st[k]?'checked':''} aria-label="Tuần ${w} ${DAYS[d].d}"></td>`; }
+    h += `<td>${phaseOfWeek(w)+1}</td></tr>`;
+  }
+  document.getElementById('trk').innerHTML = h;
+  const done = Object.values(st).filter(Boolean).length;
+  document.getElementById('trkSum').textContent = `– đã tập ${done}/182 buổi (${Math.round(done/182*100)}%)`;
+}
+document.getElementById('trk').addEventListener('change', e => {
+  if (!e.target.dataset.k) return;
+  const st = JSON.parse(localStorage.getItem('ga_done') || '{}');
+  st[e.target.dataset.k] = e.target.checked;
+  localStorage.setItem('ga_done', JSON.stringify(st));
+  renderTracker();
+});
+
+/* ---- Nhật ký cân nặng ---- */
+const TARGETS = [[START,77],[new Date(2027,0,10),75],[new Date(2027,1,14),73.5],[new Date(2027,3,11),72],[new Date(2027,5,20),71]];
+function targetAt(d){
+  if (d <= TARGETS[0][0]) return 77;
+  for (let i = 1; i < TARGETS.length; i++){
+    const [d0,v0] = TARGETS[i-1], [d1,v1] = TARGETS[i];
+    if (d <= d1) return v0 + (v1 - v0) * (d - d0) / (d1 - d0);
+  }
+  return 71;
+}
+function renderWeights(){
+  const log = JSON.parse(localStorage.getItem('ga_weight') || '[]').sort((a,b) => a.d.localeCompare(b.d));
+  let h = '<tr><th>Ngày</th><th>Cân nặng</th><th>Mục tiêu ngày đó</th><th>Chênh lệch</th><th>Vòng bụng</th><th>Đã giảm từ 77 kg</th><th></th></tr>';
+  if (!log.length) h += '<tr><td colspan="7" class="muted">Chưa có dữ liệu – nhập lần cân đầu tiên ở trên.</td></tr>';
+  log.forEach((r,i) => {
+    const [y,m,dd] = r.d.split('-').map(Number); const dt = new Date(y, m-1, dd);
+    const t = targetAt(dt), diff = r.kg - t;
+    h += `<tr><td>${fmtY(dt)}</td><td><b>${r.kg.toFixed(1)} kg</b></td><td>${t.toFixed(1)} kg</td><td class="${diff>0.05?'pos':'neg'}">${diff>0?'+':''}${diff.toFixed(1)} kg</td><td>${r.w ? r.w + ' cm' : '—'}</td><td>${(77 - r.kg).toFixed(1)} kg</td><td><button class="btn ghost" data-del="${i}">Xoá</button></td></tr>`;
+  });
+  const tb = document.getElementById('wTable'); tb.innerHTML = h;
+  tb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { log.splice(+b.dataset.del, 1); localStorage.setItem('ga_weight', JSON.stringify(log)); renderWeights(); });
+}
+const wDate = document.getElementById('wDate');
+wDate.value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+document.getElementById('wAdd').onclick = () => {
+  const kg = parseFloat(document.getElementById('wKg').value), w = parseFloat(document.getElementById('wWaist').value);
+  if (!wDate.value || !(kg > 30 && kg < 200)) { document.getElementById('wKg').focus(); return; }
+  const log = JSON.parse(localStorage.getItem('ga_weight') || '[]').filter(r => r.d !== wDate.value);
+  log.push({d: wDate.value, kg, w: w > 0 ? w : null});
+  localStorage.setItem('ga_weight', JSON.stringify(log));
+  document.getElementById('wKg').value = ''; document.getElementById('wWaist').value = '';
+  renderWeights();
+};
+
+/* ---- Chọn giai đoạn ---- */
+document.querySelectorAll('.phsel button').forEach(b => b.onclick = () => { state.ph = +b.dataset.ph; renderPhases(); renderSessions(); });
+
+renderToday(); renderPhases(); renderWeek(); renderSessions(); renderLib(); renderTracker(); renderWeights();
+</script>
+</body>
+</html>
