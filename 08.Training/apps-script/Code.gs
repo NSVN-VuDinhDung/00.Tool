@@ -10,13 +10,13 @@
 
 const CFG = {
   TZ: 'Asia/Ho_Chi_Minh',
-  START: '2026-12-21',            // Thứ Hai tuần 1
+  START: '2026-12-28',            // Thứ Hai tuần 1 (23–27/12 là tuần làm quen = tuần 0, không tính điểm)
   START_WEIGHT: 77,
-  TARGETS: [['2026-12-21', 77], ['2027-01-10', 75], ['2027-02-14', 73.5], ['2027-04-11', 72], ['2027-06-20', 71]],
+  TARGETS: [['2026-12-28', 77], ['2027-01-17', 75], ['2027-02-21', 73.5], ['2027-04-18', 72], ['2027-06-27', 71]],
   DELOAD: [8, 16, 22],            // tuần giảm tải
   DELOAD_FACTOR: 0.6,             // giảm tải = 60% khối lượng
-  TESTW: [1, 3, 8, 16, 26],       // tuần kiểm tra thể lực (tuần 1 = mốc xuất phát, "tuần 0" trong giáo án)
-  BLOOD_TESTS: ['2027-03-22', '2027-06-21'],
+  TESTW: [1, 3, 8, 16, 26],       // tuần kiểm tra thể lực (tuần 1 = mốc xuất phát, Thứ 3 29/12)
+  BLOOD_TESTS: ['2027-03-29', '2027-06-28'],
   SLEEP_TARGET_H: 6.5,            // 6h20 đêm + ngủ trưa
   WATER_TARGET_L: 2.5,
   MEAL_SCORE: { 'Đúng đĩa chuẩn': 100, 'Hơi nhiều': 60, 'Quá nhiều': 20, 'Bỏ bữa': 50 },
@@ -24,12 +24,28 @@ const CFG = {
   REASONS: ['Ngủ ít', 'Mệt', 'Đau', 'Hết giờ', 'Máy bận/thiếu dụng cụ', 'Ốm', 'Bận việc', 'Khác'],
   WEIGHTS: { tap: 0.40, an: 0.35, ngu: 0.15, nuoc: 0.10 },  // trọng số Điểm ngày
   HEIGHT_CM: 169,                 // dùng cho % mỡ ước tính và tỉ lệ bụng / chiều cao
-  BASELINE: '2026-12-22',         // ngày đo mốc xuất phát
+  BASELINE: '2026-12-29',         // ngày đo mốc xuất phát (Thứ 3 đầu tuần 1)
   MEASURE_WEEKS: [4, 8, 12, 16, 20, 24, 26],   // đo đủ 6 vòng + chụp ảnh vào Chủ nhật cuối các tuần này
-  PHOTO_FOLDER: 'Giáo án Kickboxing – Ảnh tiến độ'
+  PHOTO_FOLDER: 'Giáo án Kickboxing – Ảnh tiến độ',
+  // Chỉ số xét nghiệm có sẵn: [nhóm, tên, đơn vị, ngưỡng thường dùng cho nam trưởng thành].
+  // Mỗi nơi xét nghiệm có ngưỡng hơi khác: sửa ô ngưỡng trong app theo phiếu, app nhớ ngưỡng đó cho lần sau.
+  // Ngưỡng viết dạng "≤ 40", "< 5,2", "≥ 1,0", "3,9–5,6".
+  LABS: [
+    ['Gan', 'AST (GOT)', 'U/L', '≤ 40'], ['Gan', 'ALT (GPT)', 'U/L', '≤ 40'], ['Gan', 'GGT', 'U/L', '≤ 50'],
+    ['Gan', 'Bilirubin toàn phần', 'µmol/L', '≤ 17'], ['Gan', 'Albumin', 'g/L', '35–52'],
+    ['Mỡ máu', 'Cholesterol toàn phần', 'mmol/L', '< 5,2'], ['Mỡ máu', 'Triglycerid', 'mmol/L', '< 1,7'],
+    ['Mỡ máu', 'HDL-C', 'mmol/L', '≥ 1,0'], ['Mỡ máu', 'LDL-C', 'mmol/L', '< 3,4'],
+    ['Đường huyết', 'Glucose lúc đói', 'mmol/L', '3,9–5,6'], ['Đường huyết', 'HbA1c', '%', '< 5,7'],
+    ['Thận & axit uric', 'Acid uric', 'µmol/L', '≤ 420'], ['Thận & axit uric', 'Ure', 'mmol/L', '2,5–7,5'],
+    ['Thận & axit uric', 'Creatinin', 'µmol/L', '62–120'], ['Thận & axit uric', 'eGFR', 'mL/ph/1,73m²', '≥ 90'],
+    ['Công thức máu', 'Hồng cầu (RBC)', 'T/L', '4,2–5,8'], ['Công thức máu', 'Hemoglobin (HGB)', 'g/L', '130–170'],
+    ['Công thức máu', 'Bạch cầu (WBC)', 'G/L', '4–10'], ['Công thức máu', 'Tiểu cầu (PLT)', 'G/L', '150–400'],
+    ['Huyết áp & khác', 'Huyết áp tâm thu', 'mmHg', '< 130'], ['Huyết áp & khác', 'Huyết áp tâm trương', 'mmHg', '< 85'],
+    ['Huyết áp & khác', 'Gan nhiễm mỡ (siêu âm, độ 0–3)', 'độ', '≤ 0']
+  ]
 };
 
-const SH = { PLAN: 'GiaoAn', TAP: 'NhatKyTap', BUOI: 'NhatKyBuoi', NGAY: 'NhatKyNgay', KT: 'KiemTra', SD: 'SoDo', ANH: 'AnhTienDo', DASH: 'Dashboard' };
+const SH = { PLAN: 'GiaoAn', TAP: 'NhatKyTap', BUOI: 'NhatKyBuoi', NGAY: 'NhatKyNgay', KT: 'KiemTra', SD: 'SoDo', ANH: 'AnhTienDo', XN: 'XetNghiem', LQ: 'LamQuen', DASH: 'Dashboard' };
 
 const HEAD = {
   TAP: ['Ngày', 'Tuần', 'GĐ', 'Thứ', 'ID bài', 'Tên bài', 'KH hiệp', 'KH số lượng', 'Đơn vị', 'KH khối lượng',
@@ -43,7 +59,9 @@ const HEAD = {
        '20 vòng cầu thang (giây)', 'Số hiệp 3′ giữ kỹ thuật', 'Nhịp tim sáng', 'Ghi chú', 'Cập nhật'],
   SD: ['Ngày', 'Tuần', 'Cân (kg)', 'Bụng ngang rốn (cm)', 'Cổ (cm)', 'Hông (cm)', 'Ngực (cm)', 'Đùi phải (cm)', 'Bắp tay phải (cm)',
        '% mỡ ước tính', 'Bụng / chiều cao', 'Khối nạc ước tính (kg)', 'Ghi chú', 'Cập nhật'],
-  ANH: ['Ngày', 'Tuần', 'Tư thế', 'Mở ảnh', 'File ID', 'Thumb ID', 'Cập nhật']
+  ANH: ['Ngày', 'Tuần', 'Tư thế', 'Mở ảnh', 'File ID', 'Thumb ID', 'Cập nhật'],
+  XN: ['Ngày', 'Tuần', 'Nhóm', 'Chỉ số', 'Giá trị', 'Đơn vị', 'Ngưỡng', 'Đánh giá', 'Nơi xét nghiệm / ghi chú', 'Cập nhật'],
+  LQ: ['Mã', 'Động tác', 'Buổi học', 'Trạng thái', 'Ngày đánh dấu', 'Ghi chú', 'Cập nhật']
 };
 const TEXT_COLS = { BUOI: ['Giờ bắt đầu', 'Giờ kết thúc'], NGAY: ['Đi ngủ (đêm trước)', 'Thức dậy'] };
 const WEEK_ROW = 20;   // hàng tiêu đề bảng tuần trên Dashboard (biểu đồ trỏ vào đây)
@@ -109,13 +127,14 @@ function setup() {
   const buoi = ensureSheet_(ss, SH.BUOI, HEAD.BUOI);
   const ngay = ensureSheet_(ss, SH.NGAY, HEAD.NGAY);
   const kt = ensureSheet_(ss, SH.KT, HEAD.KT);
-  const sd = ensureSheet_(ss, SH.SD, HEAD.SD), anh = ensureSheet_(ss, SH.ANH, HEAD.ANH);
-  [tap, buoi, ngay, kt, sd, anh].forEach(sh => sh.getRange('A2:A').setNumberFormat('dd/mm/yyyy'));
+  const sd = ensureSheet_(ss, SH.SD, HEAD.SD), anh = ensureSheet_(ss, SH.ANH, HEAD.ANH), xn = ensureSheet_(ss, SH.XN, HEAD.XN);
+  [tap, buoi, ngay, kt, sd, anh, xn].forEach(sh => sh.getRange('A2:A').setNumberFormat('dd/mm/yyyy'));
   TEXT_COLS.BUOI.forEach(h => textCol_(buoi, HEAD.BUOI, h));
   TEXT_COLS.NGAY.forEach(h => textCol_(ngay, HEAD.NGAY, h));
   listValidation_(tap, HEAD.TAP.indexOf('Trạng thái') + 1, ['Đủ', 'Thiếu', 'Vượt', 'Bỏ', 'Thay']);
   listValidation_(tap, HEAD.TAP.indexOf('Lý do') + 1, CFG.REASONS);
 
+  needLq_();
   photoFolder_();   // tạo thư mục ảnh trên Google Drive (lần đầu sẽ hỏi quyền Drive)
   setupDashboard_(ss);
   capNhatDashboard();
@@ -159,11 +178,11 @@ function apiBootstrap(k, withStatic) {
   const P = planFor_(k, all);
   const out = {
     date: k, week: P.w, phase: P.p, day: P.d, deload: P.deload, testWeek: CFG.TESTW.indexOf(P.w) >= 0,
-    info: DAY_INFO[P.d] || null, plan: P.rows,
+    info: dayInfo_(P) || null, plan: P.rows,
     logs: rowsByDate_(SH.TAP, k), session: rowsByDate_(SH.BUOI, k)[0] || null,
     daily: rowsByDate_(SH.NGAY, k)[0] || null, test: rowsByDate_(SH.KT, k)[0] || null,
-    body: rowsByDate_(SH.SD, k)[0] || null, weightNear: weightNear_(k), neckNear: neckNear_(addDaysKey_(k, -1)),
-    target: round_(targetAt_(k), 1)
+    body: rowsByDate_(SH.SD, k)[0] || null, labs: rowsByDate_(SH.XN, k), labLast: labLast_(k), weightNear: weightNear_(k), neckNear: neckNear_(addDaysKey_(k, -1)), refs: refs_(k),
+    target: round_(targetAt_(k), 1), lq: lqState_()
   };
   if (withStatic) {
     const names = {};
@@ -171,7 +190,7 @@ function apiBootstrap(k, withStatic) {
     out.static = {
       poses: POSES, reasons: CFG.REASONS, mealScore: CFG.MEAL_SCORE, tags: CFG.TAGS,
       names: Object.keys(names).sort(), sleepTarget: CFG.SLEEP_TARGET_H, waterTarget: CFG.WATER_TARGET_L,
-      start: CFG.START, testWeeks: CFG.TESTW, appUrl: appUrl_(), height: CFG.HEIGHT_CM, measureDays: measureDays_()
+      start: CFG.START, testWeeks: CFG.TESTW, labs: CFG.LABS, lq: typeof LQ_SEED !== 'undefined' ? LQ_SEED : [], appUrl: appUrl_(), height: CFG.HEIGHT_CM, measureDays: measureDays_(), testDays: testDays_()
     };
   }
   return out;
@@ -200,7 +219,7 @@ function apiSaveSession(p) {
 
     const S = sessionStats_(P, rowsByDate_(SH.TAP, k));
     const mins = minutes_(p.start, p.end), rpe = num_(p.rpe);
-    const srow = [date_(k), P.w, P.p, P.d, (DAY_INFO[P.d] || {}).title || '', p.start || '', p.end || '', mins, rpe,
+    const srow = [date_(k), P.w, P.p, P.d, (dayInfo_(P) || {}).title || '', p.start || '', p.end || '', mins, rpe,
                   (mins !== '' && rpe !== '') ? mins * rpe : '', num_(p.feel), S.planned, S['Đủ'], S['Thiếu'], S['Vượt'],
                   S['Bỏ'], S['Thay'], S.unlogged, S.pct, p.note || '', now];
     upsertByDate_(SH.BUOI, k, srow);
@@ -251,6 +270,72 @@ function apiSaveBody(p) {
     syncDerived_(k);
     return { ok: true, calc: c, weight: wt };
   } finally { lock.releaseLock(); }
+}
+
+/* ---------- xét nghiệm & chỉ số sức khỏe: mỗi chỉ số 1 dòng (Ngày, Chỉ số, Giá trị, Ngưỡng…) ---------- */
+/** p = {date, place, items:[{group, name, value, unit, range}]} – ghi đè toàn bộ chỉ số của ngày đó */
+function apiSaveLabs(p) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    need_('XN');
+    const k = p.date, sh = sheet_(SH.XN), data = readAll_(sh);
+    for (let i = data.length - 1; i >= 0; i--) if (key_(data[i][0]) === k) sh.deleteRow(i + 2);
+    const rows = (p.items || []).filter(it => it && String(it.name || '').trim() && num_(it.value) !== '').map(it => {
+      const v = num_(it.value), range = String(it.range || '').trim();
+      return [date_(k), weekOf_(k), it.group || 'Khác', String(it.name).trim(), v, String(it.unit || '').trim(), range, labStatus_(v, range), p.place || '', new Date()];
+    });
+    if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+    return { ok: true, n: rows.length };
+  } finally { lock.releaseLock(); }
+}
+/** Ngưỡng dạng "≤ 40", "< 5,2", "≥ 1,0", "> 60", "3,9–5,6" → {min, max, minX, maxX} (X = không tính dấu bằng) */
+function labRange_(txt) {
+  const s = String(txt || '').replace(/,/g, '.').replace(/\s/g, '');
+  let m = s.match(/^(≤|<=|<)(\d+(?:\.\d+)?)$/); if (m) return { max: +m[2], maxX: m[1] === '<' };
+  m = s.match(/^(≥|>=|>)(\d+(?:\.\d+)?)$/); if (m) return { min: +m[2], minX: m[1] === '>' };
+  m = s.match(/^(\d+(?:\.\d+)?)[–—~-](\d+(?:\.\d+)?)$/); if (m) return { min: +m[1], max: +m[2] };
+  return null;
+}
+function labStatus_(v, range) {
+  const r = labRange_(range); if (v === '' || v == null || !r) return '';
+  if (r.max != null && (v > r.max || (r.maxX && v >= r.max))) return 'Cao';
+  if (r.min != null && (v < r.min || (r.minX && v <= r.min))) return 'Thấp';
+  return 'Bình thường';
+}
+/** Lần gần nhất trước ngày k của từng chỉ số (để gợi ý ngưỡng và so sánh khi nhập) */
+function labLast_(k) {
+  const o = {};
+  readObjs_(SH.XN).filter(r => r['Ngày'] < k).sort((a, b) => a['Ngày'] < b['Ngày'] ? -1 : 1)
+    .forEach(r => o[r['Chỉ số']] = { d: r['Ngày'], v: r['Giá trị'], unit: r['Đơn vị'], range: r['Ngưỡng'], st: r['Đánh giá'], group: r['Nhóm'] });
+  return o;
+}
+/** Danh sách các phiếu xét nghiệm (mới nhất trước) + bảng so sánh các lần */
+function apiLabHistory() {
+  const by = {}, order = CFG.LABS.map(x => x[1]), ix = n => { const i = order.indexOf(n); return i < 0 ? 999 : i; };
+  readObjs_(SH.XN).forEach(r => {
+    const k = r['Ngày']; if (!k) return;
+    const g = by[k] || (by[k] = { date: k, week: weekOf_(k), place: '', items: [] });
+    g.place = g.place || r['Nơi xét nghiệm / ghi chú'] || '';
+    g.items.push({ group: r['Nhóm'] || 'Khác', name: r['Chỉ số'], unit: r['Đơn vị'] || '', value: r['Giá trị'], range: r['Ngưỡng'] || '', st: r['Đánh giá'] || '' });
+  });
+  const list = Object.keys(by).sort().reverse().map(k => { by[k].items.sort((a, b) => ix(a.name) - ix(b.name)); return by[k]; });
+  return { list: list, table: labTable_() };
+}
+/** Dữ liệu để nhập / sửa phiếu của 1 ngày lấy máu */
+function apiLabsFor(k) { return { date: k, labs: rowsByDate_(SH.XN, k), labLast: labLast_(k) }; }
+/** Bảng lịch sử: dòng = chỉ số (theo thứ tự CFG.LABS rồi chỉ số tự thêm), cột = ngày xét nghiệm */
+function labTable_() {
+  const all = readObjs_(SH.XN);
+  const dates = all.map(r => r['Ngày']).filter((d, i, a) => a.indexOf(d) === i).sort();
+  const order = CFG.LABS.map(x => x[1]);
+  const names = all.map(r => r['Chỉ số']).filter((n, i, a) => a.indexOf(n) === i)
+    .sort((a, b) => (order.indexOf(a) < 0 ? 999 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 999 : order.indexOf(b)));
+  const rows = names.map(n => {
+    const rs = all.filter(r => r['Chỉ số'] === n).sort((a, b) => a['Ngày'] < b['Ngày'] ? -1 : 1), last = rs[rs.length - 1];
+    return { group: last['Nhóm'], name: n, unit: last['Đơn vị'], range: last['Ngưỡng'],
+      vals: dates.map(d => { const r = rs.find(x => x['Ngày'] === d); return r ? { v: r['Giá trị'], st: r['Đánh giá'] } : null; }) };
+  });
+  return { dates: dates, rows: rows };
 }
 
 /* ---------- ảnh tiến độ: lưu trong Google Drive của chính tài khoản này ---------- */
@@ -321,6 +406,28 @@ function bodyCalc_(weight, waist, neck) {
   return { bf: bf, whtr: waist === '' ? '' : round_(waist / H, 3), lean: bf === '' || weight === '' ? '' : round_(weight * (1 - bf / 100), 1) };
 }
 /** cân của ngày k, hoặc lần cân gần nhất trong 3 ngày trước đó */
+/** Số để so khi nhập: mốc (lần đầu tiên có số đó) và lần trước (gần nhất trước ngày k), cho từng chỉ số. */
+function refs_(k) {
+  const src = [
+    [SH.NGAY, { weight: 'Cân (kg)', hr: 'Nhịp tim sáng' }],
+    [SH.SD, { weight: 'Cân (kg)', waist: 'Bụng ngang rốn (cm)', neck: 'Cổ (cm)', hip: 'Hông (cm)', chest: 'Ngực (cm)', thigh: 'Đùi phải (cm)', arm: 'Bắp tay phải (cm)', bf: '% mỡ ước tính' }],
+    [SH.KT, { weight: 'Cân (kg)', pushup: 'Chống đẩy tối đa', plank: 'Plank (giây)', rope: 'Nhảy dây liên tục (cái)', stairs: '20 vòng cầu thang (giây)', rounds: 'Số hiệp 3′ giữ kỹ thuật' }]
+  ];
+  const pts = {};
+  src.forEach(([sh, m]) => readObjs_(sh).forEach(r => {
+    const d = r['Ngày']; if (!d) return;
+    Object.keys(m).forEach(key => {
+      const v = num_(r[m[key]]); if (v === '') return;
+      const L = pts[key] = pts[key] || {}; if (L[d] == null) L[d] = v;
+    });
+  }));
+  const out = {};
+  Object.keys(pts).forEach(key => {
+    const ds = Object.keys(pts[key]).sort(), prev = ds.filter(d => d < k).pop();
+    out[key] = { base: { d: ds[0], v: pts[key][ds[0]] }, prev: prev ? { d: prev, v: pts[key][prev] } : null };
+  });
+  return out;
+}
 function weightNear_(k) {
   const lo = addDaysKey_(k, -3);
   const r = readObjs_(SH.NGAY).filter(d => d['Ngày'] <= k && d['Ngày'] >= lo && num_(d['Cân (kg)']) !== '').sort((a, b) => a['Ngày'] < b['Ngày'] ? 1 : -1)[0];
@@ -356,8 +463,50 @@ function setCells_(name, k, obj) {
   Object.keys(obj).forEach(h => { const c = head.indexOf(h); if (c >= 0) sh.getRange(i + 2, c + 1).setValue(obj[h]); });
 }
 /** tạo sheet còn thiếu (khi chưa chạy lại setup sau khi cập nhật code) */
+/* ---------- Tuần làm quen: tiến độ học từng động tác (1 dòng / động tác, không theo ngày) ---------- */
+const LQ_ST = ['Làm được', 'Cần tập thêm'];
+function needLq_() {
+  if (sheet_(SH.LQ)) return;
+  const sh = ensureSheet_(ss_(), SH.LQ, HEAD.LQ);
+  sh.getRange('E2:E').setNumberFormat('dd/mm/yyyy');
+  listValidation_(sh, 4, LQ_ST);
+}
+function lqTotal_() { return typeof LQ_SEED === 'undefined' ? 0 : LQ_SEED.reduce((n, g) => n + g.items.length, 0); }
+function lqState_() {
+  const out = {};
+  readObjs_(SH.LQ).forEach(o => { out[String(o['Mã'])] = { status: String(o['Trạng thái'] || ''), note: String(o['Ghi chú'] || ''), date: String(o['Ngày đánh dấu'] || '').slice(0, 10) }; });
+  return out;
+}
+/** p = {date, items:[{id, name, group, status:'Làm được'|'Cần tập thêm'|'', note}]} */
+function apiSaveLq(p) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    needLq_();
+    const sh = sheet_(SH.LQ), data = readAll_(sh).map(r => r.slice(0, HEAD.LQ.length)), at = {};
+    data.forEach((r, i) => { at[String(r[0])] = i; });
+    const d = date_(p.date || todayKey_()), now = new Date(), add = [];
+    (p.items || []).forEach(it => {
+      const id = String(it.id || ''); if (!id) return;
+      const st = LQ_ST.indexOf(it.status) >= 0 ? it.status : '', note = String(it.note || '').trim(), i = at[id];
+      if (i == null) { if (st || note) add.push([id, it.name || '', it.group || '', st, st ? d : '', note, now]); return; }
+      const old = data[i];
+      if (old[3] === st && String(old[5] || '') === note) return;
+      data[i] = [id, it.name || old[1], it.group || old[2], st, st ? (old[3] === st && old[4] ? old[4] : d) : '', note, now];
+    });
+    if (data.length) sh.getRange(2, 1, data.length, HEAD.LQ.length).setValues(data);
+    if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, HEAD.LQ.length).setValues(add);
+    const S = lqState_(), ids = Object.keys(S);
+    return { ok: true, done: ids.filter(k => S[k].status === 'Làm được').length, more: ids.filter(k => S[k].status === 'Cần tập thêm').length, total: lqTotal_(), lq: S };
+  } finally { lock.releaseLock(); }
+}
 function need_(key) { if (!sheet_(SH[key])) ensureSheet_(ss_(), SH[key], HEAD[key]).getRange('A2:A').setNumberFormat('dd/mm/yyyy'); }
 /** Ngày đo đầy đủ 6 vòng + chụp ảnh: mốc, rồi Chủ nhật cuối các tuần CFG.MEASURE_WEEKS */
+/** Ngày làm bài kiểm tra thể lực: mốc (đủ bài), 1 tuần sau mốc (nhanh 3 bài), rồi Thứ 7 của các tuần kiểm tra */
+function testDays_() {
+  const o = [{ date: CFG.BASELINE, kind: 'full' }, { date: addDaysKey_(CFG.BASELINE, 7), kind: 'quick' }];
+  CFG.TESTW.filter(w => w > 1).forEach(w => o.push({ date: addDaysKey_(CFG.START, (w - 1) * 7 + 5), kind: 'full' }));
+  return o;
+}
 function measureDays_() { return [CFG.BASELINE].concat(CFG.MEASURE_WEEKS.map(w => addDaysKey_(CFG.START, w * 7 - 1))); }
 
 function apiDashboard() { const D = compute_(); writeDashboard_(D); return D; }
@@ -409,7 +558,8 @@ function dailyCalc_(p) {
 
 function compute_() {
   const today = todayKey_(), curW = weekOf_(today), W = CFG.WEIGHTS;
-  const buoi = readObjs_(SH.BUOI), ngay = readObjs_(SH.NGAY), kt = readObjs_(SH.KT), tap = readObjs_(SH.TAP);
+  const fromStart = r => r['Ngày'] >= CFG.START;   // tuần làm quen (trước START) không tính vào tổng kết
+  const buoi = readObjs_(SH.BUOI).filter(fromStart), ngay = readObjs_(SH.NGAY), kt = readObjs_(SH.KT).filter(fromStart), tap = readObjs_(SH.TAP).filter(fromStart);
   const sess = {}, day = {};
   buoi.forEach(b => sess[b['Ngày']] = b);
   ngay.forEach(d => day[d['Ngày']] = d);
@@ -536,7 +686,7 @@ function compute_() {
   if (cw && cw.pct !== '' && cw.pct < 60 && elapsedCur >= 3)
     alerts.push({ lv: 'warning', t: 'Tuần này mới hoàn thành ' + cw.pct + '%' + (reasons.length ? ' – lý do nhiều nhất 14 ngày qua: "' + reasons[0].reason + '".' : '.') });
   if (CFG.TESTW.indexOf(curW) >= 0 && !kt.some(t => weekOf_(t['Ngày']) === curW))
-    alerts.push({ lv: 'info', t: (curW === 1 ? 'Chưa có mốc xuất phát: làm bài kiểm tra thể lực càng sớm càng tốt (thay cho 1 buổi tập), nhập ở tab 📏 Số đo – các lần sau sẽ so với mốc này.' : 'Tuần ' + curW + ' là tuần kiểm tra thể lực – sáng Thứ 7 sau khởi động 15′, nhập ở tab Kiểm tra.') });
+    alerts.push({ lv: 'info', t: (curW === 1 ? 'Chưa có mốc xuất phát: làm bài kiểm tra thể lực càng sớm càng tốt (thay cho 1 buổi tập), nhập ở tab 📏 Số đo – các lần sau sẽ so với mốc này.' : 'Tuần ' + curW + ' là tuần kiểm tra thể lực – sáng Thứ 7 làm bài kiểm tra (~45′) thay buổi tập; số hiệp đánh bao đo ở buổi Thứ 5. Nhập ở tab 📏 Số đo.') });
   CFG.BLOOD_TESTS.forEach(bt => {
     const dd = daysBetween_(today, bt);
     if (dd >= 0 && dd <= 7) alerts.push({ lv: 'info', t: 'Xét nghiệm máu ' + fmtVN_(bt) + ': không tập nặng 48 giờ trước khi lấy máu.' });
@@ -544,9 +694,21 @@ function compute_() {
   const md = measureDays_().find(x => x >= today), sdRows = readObjs_(SH.SD);
   if (md && daysBetween_(today, md) <= 2 && !sdRows.some(x => x['Ngày'] === md))
     alerts.push({ lv: 'info', t: (md === today ? 'Hôm nay' : 'Sáng ' + fmtVN_(md).slice(0, 5)) + ': đo đủ 6 vòng và chụp 3 ảnh tiến độ (tab 📏 Số đo), trước khi ăn uống.' });
-  else if (dayCode_(today) === 'CN' && !sdRows.some(x => x['Ngày'] === today))
+  else if (curW >= 1 && dayCode_(today) === 'CN' && !sdRows.some(x => x['Ngày'] === today))
     alerts.push({ lv: 'info', t: 'Chủ nhật: đo vòng bụng ngang rốn (tab 📏 Số đo), trước khi ăn uống.' });
   if (curWeight !== '' && curWeight <= tToday) alerts.push({ lv: 'good', t: 'Cân nặng đang bằng hoặc tốt hơn mục tiêu hôm nay (' + vnNum_(curWeight, 1) + ' / ' + vnNum_(tToday, 1) + ' kg).' });
+  const labs = labTable_();
+  if (labs.dates.length) {
+    const li = labs.dates.length - 1, out = labs.rows.filter(r => r.vals[li] && (r.vals[li].st === 'Cao' || r.vals[li].st === 'Thấp'));
+    if (out.length) alerts.push({ lv: 'warning', t: 'Xét nghiệm ' + fmtVN_(labs.dates[li]) + ': ' + out.length + ' chỉ số ngoài ngưỡng – ' +
+      out.slice(0, 6).map(r => r.name + ' ' + vnNum_(r.vals[li].v, 2) + ' ' + r.unit + ' (' + r.vals[li].st.toLowerCase() + ', ngưỡng ' + r.range + ')').join('; ') +
+      (out.length > 6 ? '; …' : '') + '. Mang kết quả cho bác sĩ đọc; app chỉ so với ngưỡng in trên phiếu.' });
+  }
+  if (curW === 0) alerts.unshift({ lv: 'info', t: 'Tuần làm quen (23–27/12): học động tác, chưa tính điểm. Bắt đầu tính từ Thứ Hai 28/12; sáng Thứ 3 29/12 làm mốc xuất phát (cân, đo, chụp ảnh, kiểm tra thể lực).' });
+  if (curW === 0 && lqTotal_()) {
+    const L = lqState_(), ids = Object.keys(L), ok = ids.filter(k => L[k].status === 'Làm được').length, more = ids.filter(k => L[k].status === 'Cần tập thêm').length;
+    alerts.splice(1, 0, { lv: ok >= lqTotal_() ? 'good' : 'info', t: 'Làm quen động tác: làm được ' + ok + '/' + lqTotal_() + (more ? ' · ' + more + ' động tác cần tập thêm (ôn ở Chủ nhật 27/12)' : '') + '.' });
+  }
   if (!alerts.length) alerts.push({ lv: 'good', t: 'Chưa có gì bất thường – giữ nhịp!' });
 
   return {
@@ -559,11 +721,13 @@ function compute_() {
       score7: (function () { const v = last7.map(dayScore).filter(x => x != null); return v.length ? Math.round(avg_(v)) : ''; })()
     },
     forecast: forecast, weeks: weeks, alerts: alerts, statusCount: statusCount, reasons: reasons, topMiss: topMiss, dow: dow,
-    tests: kt.sort((a, b) => a['Ngày'] < b['Ngày'] ? -1 : 1).map(t => {
-      const o = {}; HEAD.KT.forEach(h => o[h] = t[h] === undefined ? '' : t[h]); return o;
+    // Số đo và bài kiểm tra là dữ liệu tham chiếu: hiện cả lần đo trước ngày bắt đầu (không tính điểm nên không lọc)
+    tests: readObjs_(SH.KT).sort((a, b) => a['Ngày'] < b['Ngày'] ? -1 : 1).map(t => {
+      const o = {}; HEAD.KT.forEach(h => o[h] = t[h] === undefined ? '' : t[h]); o['Tuần'] = weekOf_(t['Ngày']) || 'trước tuần 1'; return o;
     }),
+    labs: labs,
     body: readObjs_(SH.SD).sort((a, b) => a['Ngày'] < b['Ngày'] ? -1 : 1).map(t => {
-      const o = {}; HEAD.SD.forEach(h => o[h] = t[h] === undefined ? '' : t[h]); return o;
+      const o = {}; HEAD.SD.forEach(h => o[h] = t[h] === undefined ? '' : t[h]); o['Tuần'] = weekOf_(t['Ngày']) || 'trước tuần 1'; return o;
     })
   };
 }
@@ -733,8 +897,18 @@ function key_(v) { return v instanceof Date ? Utilities.formatDate(v, CFG.TZ, 'y
 function date_(k) { const a = k.split('-').map(Number); return new Date(a[0], a[1] - 1, a[2], 12); }
 function addDaysKey_(k, n) { const d = date_(k); d.setDate(d.getDate() + n); return key_(d); }
 function daysBetween_(a, b) { return Math.round((date_(b) - date_(a)) / 864e5); }
+/** Lịch sử đo cho tab Số đo: gộp SoDo + KiemTra + số ảnh theo ngày, mới nhất trước (gồm cả lần đo trước ngày bắt đầu) */
+function apiMeasureHistory() {
+  const by = {}, get = k => by[k] || (by[k] = { date: k, week: weekOf_(k), sd: null, kt: null, photos: 0 });
+  const pickO = (r, head) => { const o = {}; head.forEach(h => o[h] = r[h] === undefined ? '' : r[h]); return o; };
+  readObjs_(SH.SD).forEach(r => { if (r['Ngày']) get(r['Ngày']).sd = pickO(r, HEAD.SD); });
+  readObjs_(SH.KT).forEach(r => { if (r['Ngày']) get(r['Ngày']).kt = pickO(r, HEAD.KT); });
+  readObjs_(SH.ANH).forEach(r => { if (r['Ngày'] && r['File ID']) get(r['Ngày']).photos++; });
+  return Object.keys(by).sort().reverse().map(k => by[k]);
+}
 function weekOf_(k) { const d = daysBetween_(CFG.START, k); return d < 0 ? 0 : Math.floor(d / 7) + 1; }
-function phaseOf_(w) { w = Math.max(1, Math.min(26, w)); return w <= 3 ? 1 : w <= 8 ? 2 : w <= 16 ? 3 : 4; }
+function phaseOf_(w) { if (w < 1) return 0; w = Math.min(26, w); return w <= 3 ? 1 : w <= 8 ? 2 : w <= 16 ? 3 : 4; }
+function dayInfo_(P) { return (P.p === 0 && typeof DAY_INFO_W0 !== 'undefined' ? DAY_INFO_W0 : DAY_INFO)[P.d]; }
 function dayCode_(k) { return ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][date_(k).getDay()]; }
 function fmtVN_(k) { return k ? String(k).slice(8, 10) + '/' + String(k).slice(5, 7) + '/' + String(k).slice(0, 4) : ''; }
 function targetAt_(k) {
